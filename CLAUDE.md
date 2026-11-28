@@ -1036,6 +1036,25 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   Pendant le glissé, le centre du texte s'aimante au centre de l'image et
   à celui du logo (son encre, `cadreLogo`), horizontal et vertical, une
   ligne magenta le montre (Ctrl/Cmd : sans aimant).
+- **Plus de bouton « Logo maker » : Ultra HD, version, fond transparent**
+  (28 novembre 2026, « Logo maker en haut ne sert plus à rien puisqu'on
+  peut choisir entre vectorisé et image ; une fois le logo ajouté on doit
+  pouvoir le passer en Ultra, puis choisir vecteur ou image, puis passer
+  très vite la couleur du fond, souvent blanc, en transparent — il peut
+  avoir d'autres couleurs » ; « simplification et efficacité ») : le
+  panneau se lit de haut en bas — « Passer en Ultra HD » (toujours visible,
+  grisé sans logo), VERSION (Détouré, Vecteur, Image), et juste dessous
+  « Fond blanc → transparent » : la teinte de la palette du logo qui tient
+  60 % du bord de l'image (`couleurDuBord`, lib/vectoriser.js ; n'importe
+  quelle couleur, « Fond bleu foncé → transparent ») passe transparente
+  d'un clic, comme « Transparent » du menu Couleur (`reglages.couleurs`,
+  ses pixels reteints partout, même dans les lettres) ; un second clic la
+  remet, Ctrl Z aussi. Les autres teintes suivent en pastilles (« Une autre
+  couleur »), chacune transparente d'un clic. Un bord déjà transparent :
+  pas de bouton, les pastilles seules ; une photo : rien. ChatGPT et Fiverr
+  descendent en bas (« Retoucher ailleurs »). La décision du graphiste ne
+  s'applique plus que piloté par le BAT (« Améliorer ») ; ce qui précède
+  sur « le clic sur Logo maker » ne vaut plus que pour ce pilote.
 - **Le panneau défile toujours, un menu ouvert se voit en entier** (28
   novembre 2026, « pas accès au fond transparent, la side bar ne scrolle
   pas ; ça ne doit plus arriver ») : les déroulants Couleur et Fond
