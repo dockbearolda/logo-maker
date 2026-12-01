@@ -8,10 +8,11 @@
   },
   "scripts": {
     "start": "node serveur.mjs",
-    "test": "node --test 'lib/*.test.mjs' serveur.test.mjs",
+    "test": "node --test 'lib/*.test.mjs' serveur.test.mjs && npm run charte",
     "cf:build": "node scripts/build-cf.mjs",
     "cf:deploy": "node scripts/build-cf.mjs && npx wrangler deploy",
     "banc": "node outils/banc-octets.mjs",
-    "banc:bout": "node outils/banc-bout.mjs"
+    "banc:bout": "node outils/banc-bout.mjs",
+    "charte": "node scripts/controle-charte.mjs index.html lib"
   }
 }
