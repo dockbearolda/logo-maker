@@ -57,6 +57,9 @@
 <link rel="preload" href="fonts/Inter-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-SemiBold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/inter.css">
+<!-- Les jetons et composants communs OLDA (Dashboard), avant la feuille de l'appli -->
+<link rel="stylesheet" href="https://olda-dashboard.dockbear.workers.dev/olda.css">
+<link rel="stylesheet" href="https://olda-dashboard.dockbear.workers.dev/olda-composants.css">
 <style>
   :root {
     /* ------------------------------------------------------------ LA TEINTE
@@ -95,7 +98,7 @@
     /* ------------------------------------------------------------ ACCENT
        L'ardoise du Dashboard (#4a6274, 22/11/2026 ; bleu ciel avant) : boutons pleins, onglets et
        filtres choisis ; un bleu plus soutenu sous la souris. */
-    --accent: #4a6274;
+    --accent: var(--duck);
     --accent-survol: #42596a;
     --sur-accent: #fff;
 
@@ -122,7 +125,6 @@
        ouverte, pas un point au bout d'une ligne. */
     --attention-fond: #fff7ed;
     --attention-filet: #fdba74;
-    --danger: #d93025;
     --danger-filet: rgba(217,48,37,.35);
     --danger-voile: rgba(217,48,37,.08);
     --eteint: #f1f5f9;
@@ -203,9 +205,9 @@
        pastille, ligne grise sous un nom), 14 pour tout ce qui se lit, se
        tape et se clique, 20 pour un titre et un chiffre qu'on annonce.
        Les papiers A4 gardent leur échelle d'imprimerie (--p-*). */
-    --t-petit: 12px;
-    --t-corps: 14px;
-    --t-titre: 20px;
+    --t-petit: var(--fs-mini);    /* les tailles communes OLDA (olda.css) */
+    --t-corps: var(--fs-note);
+    --t-titre: var(--fs-titre);
 
     /* TROIS GRAISSES : 400 le texte, 500 ce qu'on repère (un intitulé, un
        bouton), 600 ce qui compte (un nom, un titre, un montant). Plus de
@@ -235,9 +237,9 @@
 
     --etiquette-h: 26px;
 
-    --arrondi: 12px;
-    --arrondi-carte: 18px;
-    --arrondi-fenetre: 24px;      /* le rayon d'une fenêtre (o-modal-card, o-papier) */
+    --arrondi: var(--radius-champ);   /* les rayons communs OLDA */
+    --arrondi-carte: var(--radius);
+    --arrondi-fenetre: var(--radius);      /* le rayon d'une fenêtre (o-modal-card, o-papier) */
     --pilule: 999px;
 
     /* ------------------------------------------------- QUATRE PAS D'ÉCART
@@ -302,7 +304,7 @@
      dans « Plus ». Pas un réglage : le graphiste décide (lib/graphiste.js,
      27 septembre 2026). */
   .o-view.o-studio-vue { flex:1; min-height:0; display:flex; flex-direction:column; }
-  .o-studio { flex:1; min-height:560px; display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:14px; }
+  .o-studio { flex:1; min-height:560px; display:grid; grid-template-columns:minmax(0,1fr) var(--cote-d); gap:14px; }   /* la colonne de droite du modèle BAT Studio */
   .o-studio-ic { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
   .o-studio [hidden] { display:none !important; }
   .o-studio kbd { display:inline-block; min-width:18px; padding:1px 5px; border:1px solid var(--filet-fort); border-bottom-width:2px; border-radius:var(--arrondi); background:var(--surface); font:inherit; font-size:var(--t-petit); line-height:16px; text-align:center; color:var(--encre-1); }
@@ -332,7 +334,7 @@
   .o-studio-recadre-poignee[data-p="ne"] { left:100%; top:0; cursor:nesw-resize; } .o-studio-recadre-poignee[data-p="e"] { left:100%; top:50%; cursor:ew-resize; }
   .o-studio-recadre-poignee[data-p="se"] { left:100%; top:100%; cursor:nwse-resize; } .o-studio-recadre-poignee[data-p="s"] { left:50%; top:100%; cursor:ns-resize; }
   .o-studio-recadre-poignee[data-p="sw"] { left:0; top:100%; cursor:nesw-resize; } .o-studio-recadre-poignee[data-p="w"] { left:0; top:50%; cursor:ew-resize; }
-  .o-studio-recadre-dit { position:absolute; left:50%; bottom:6px; transform:translateX(-50%); padding:2px 8px; border-radius:6px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; white-space:nowrap; pointer-events:none; }
+  .o-studio-recadre-dit { position:absolute; left:50%; bottom:6px; transform:translateX(-50%); padding:2px 8px; border-radius:6px; background:rgba(0,0,0,.6); color:#fff; font-size:var(--fs-mini); white-space:nowrap; pointer-events:none; }
   .o-studio-recadre-barre { position:absolute; left:50%; top:14px; transform:translateX(-50%); display:flex; gap:8px; pointer-events:auto; }
   .o-studio-vuebar { position:absolute; z-index:4; left:50%; bottom:14px; transform:translateX(-50%); display:flex; align-items:center; gap:2px; padding:4px; border-radius:14px; background:var(--verre-carte); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border:1px solid rgba(var(--teinte),.1); box-shadow:var(--ombre-flottant); transition:opacity .18s; }
   .o-studio-vuebar.o-studio-cache { opacity:0; pointer-events:none; }
@@ -353,7 +355,7 @@
   .o-studio-accueil-carte { display:flex; flex-direction:column; align-items:center; gap:10px; padding:36px 48px; border:1.5px dashed rgba(var(--teinte),.28); border-radius:var(--arrondi-fenetre); background:var(--carte); box-shadow:var(--ombre-flottant); color:var(--encre-1); font:inherit; cursor:pointer; transition:background .12s, border-color .12s; }
   .o-studio-accueil-carte:hover, .o-studio-survol .o-studio-accueil-carte { border-color:var(--accent); }
   .o-studio-accueil-carte:focus-visible { outline:none; box-shadow:var(--anneau); }
-  .o-studio-accueil-carte b { font-size:17px; font-weight:var(--g-forte); }
+  .o-studio-accueil-carte b { font-size:var(--fs-texte); font-weight:var(--g-forte); }
   .o-studio-accueil-carte small { color:var(--encre-2); }
   .o-studio-accueil-rond { width:68px; height:68px; display:grid; place-items:center; border-radius:var(--arrondi-fenetre); background:var(--zone); color:var(--encre-1); }
   .o-studio-accueil-rond .o-studio-ic { width:32px; height:32px; stroke-width:1.5; }
@@ -379,7 +381,7 @@
   .o-chatgpt-vignette p { margin:0; display:flex; flex-direction:column; gap:2px; font-size:var(--t-petit); }
   .o-chatgpt-vignette p span { color:var(--encre-2); }
   .o-chatgpt-vignette button { min-height:36px; padding:0 12px; border-radius:var(--pilule); border:1px solid var(--filet-fort); background:transparent; color:inherit; font:inherit; font-weight:var(--g-forte); cursor:pointer; }
-  .o-chatgpt-vignette .o-chatgpt-fermer { min-width:36px; padding:0; border:0; font-size:20px; opacity:.6; }
+  .o-chatgpt-vignette .o-chatgpt-fermer { min-width:36px; padding:0; border:0; font-size:var(--fs-titre); opacity:.6; }
   .o-chatgpt-vignette button:hover { opacity:1; background:var(--survol-fort); }
   .o-studio-toast[data-ton="alerte"] { background:var(--etat-retard-encre); }
   .o-studio-montre { opacity:1; transform:translate(-50%, 0); }
@@ -414,8 +416,8 @@
   .ob-marque span { color: var(--ob-encre-2); }
   .ob-filet { flex: none; width: 1px; height: 22px; background: var(--ob-filet); }
   .ob-titre { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
-  .ob-titre b { min-width: 0; flex: 0 1 auto; font-size: 16px; font-weight: 600; color: var(--ob-encre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ob-titre span { min-width: 0; flex: 0 1000 auto; font-size: 12px; color: var(--ob-encre-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ob-titre b { min-width: 0; flex: 0 1 auto; font-size: var(--fs-texte); font-weight: 600; color: var(--ob-encre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ob-titre span { min-width: 0; flex: 0 1000 auto; font-size: var(--fs-mini); color: var(--ob-encre-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ob-actions { flex: none; display: flex; align-items: center; gap: 2px; }
   .ob-outil {
     flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -687,8 +689,8 @@
   .o-tm-ligne:focus-visible, .o-tm-nav:focus-visible, .o-tm-choix:focus-visible, .o-tm-police:focus-visible { outline:none; box-shadow:var(--anneau); }
   .o-tm-ligne > i { width:14px; height:14px; border-radius:50%; box-shadow:0 0 0 1px rgba(var(--teinte),.3); }
   .o-tm-ligne > span { display:flex; flex-direction:column; min-width:0; }
-  .o-tm-ligne b { font-weight:normal; font-size:17px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .o-tm-ligne small { color:var(--encre-2); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .o-tm-ligne b { font-weight:normal; font-size:var(--fs-texte); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .o-tm-ligne small { color:var(--encre-2); font-size:var(--fs-mini); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .o-tm-sens-mini { display:inline-flex; color:var(--encre-2); }
   .o-tm-sens-mini .o-studio-ic { width:16px; height:16px; }
   /* Un texte ouvert prend le bloc : le titre et l'ajout s'effacent. */
@@ -702,7 +704,7 @@
   .o-tm-pages + .o-tm-danger { margin-left:0; }
   .o-tm-pages .o-tm-nav { min-width:36px; padding:0; }
   .o-tm-danger:hover { color:#dc2626; }
-  .o-tm-saisie { box-sizing:border-box; width:100%; min-height:52px; margin-bottom:6px; padding:10px 12px; border:1px solid rgba(var(--teinte),.14); border-radius:10px; background:rgba(var(--teinte),.04); color:var(--encre-1); font:inherit; font-size:16px; line-height:1.35; resize:vertical; }
+  .o-tm-saisie { box-sizing:border-box; width:100%; min-height:52px; margin-bottom:6px; padding:10px 12px; border:1px solid rgba(var(--teinte),.14); border-radius:10px; background:rgba(var(--teinte),.04); color:var(--encre-1); font:inherit; font-size:var(--fs-texte); line-height:1.35; resize:vertical; }
   .o-tm-saisie:focus, .o-tm-deplie input[type=search]:focus { outline:none; box-shadow:var(--anneau); }
   .o-tm-rang { display:grid; grid-template-columns:58px minmax(0,1fr) auto; align-items:center; gap:8px; min-height:48px; border-top:1px solid rgba(var(--teinte),.08); }
   .o-tm-rang > span { font-size:var(--t-petit); color:var(--encre-2); }
@@ -710,27 +712,27 @@
   .o-tm-haut { align-items:start; padding:10px 0; }
   .o-tm-haut > span { padding-top:6px; }
   .o-tm-choix { display:flex; align-items:center; justify-content:space-between; gap:8px; grid-column:2 / 4; min-height:40px; padding:0 12px; border:1px solid rgba(var(--teinte),.14); border-radius:10px; background:rgba(var(--teinte),.04); color:var(--encre-1); cursor:pointer; text-align:left; }
-  .o-tm-choix b { font-weight:normal; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .o-tm-choix b { font-weight:normal; font-size:var(--fs-texte); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .o-tm-choix[aria-expanded="true"] .o-studio-chevron { transform:rotate(180deg); }
   .o-tm-deplie { display:flex; flex-direction:column; gap:6px; padding-bottom:10px; }
-  .o-tm-deplie input[type=search] { box-sizing:border-box; width:100%; min-height:40px; padding:8px 12px; border:1px solid var(--filet-carte); border-radius:var(--arrondi); background:var(--carte); color:var(--encre-1); font:inherit; font-size:16px; }
+  .o-tm-deplie input[type=search] { box-sizing:border-box; width:100%; min-height:40px; padding:8px 12px; border:1px solid var(--filet-carte); border-radius:var(--arrondi); background:var(--carte); color:var(--encre-1); font:inherit; font-size:var(--fs-texte); }
   .o-tm-polices { display:flex; flex-direction:column; gap:2px; max-height:260px; overflow-y:auto; overscroll-behavior:contain; }
   .o-tm-police { display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-height:44px; padding:4px 10px; border:1px solid transparent; border-radius:var(--arrondi); background:transparent; color:var(--encre-1); cursor:pointer; text-align:left; }
   .o-tm-police:hover { background:var(--zone); }
-  .o-tm-police span { font-size:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-  .o-tm-police small { color:var(--encre-2); font-size:11px; flex:none; }
+  .o-tm-police span { font-size:var(--fs-titre); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .o-tm-police small { color:var(--encre-2); font-size:var(--fs-mini); flex:none; }
   .o-tm-choisie { border-color:var(--accent) !important; box-shadow:0 0 0 1px var(--accent); }
   /* Les choix du texte : une seule piste, ses cases serrées ; la choisie
      pleine (l'accent). */
   .o-tm-seg { display:flex; gap:2px; min-width:0; padding:2px; border:1px solid rgba(var(--teinte),.14); border-radius:10px; background:rgba(var(--teinte),.04); }
-  .o-tm-seg > button { flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 6px; border:0; border-radius:8px; background:transparent; color:var(--encre-2); font:inherit; font-size:12px; font-weight:var(--g-note); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; transition:background .12s, color .12s; }
+  .o-tm-seg > button { flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 6px; border:0; border-radius:8px; background:transparent; color:var(--encre-2); font:inherit; font-size:var(--fs-mini); font-weight:var(--g-note); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; transition:background .12s, color .12s; }
   .o-tm-seg > button:hover { color:var(--encre-1); background:rgba(var(--teinte),.06); }
   .o-tm-seg > button[aria-checked="true"] { background:var(--accent); color:#fff; }
   .o-tm-seg > button:focus-visible { outline:none; box-shadow:var(--anneau); }
   .o-tm-icones .o-studio-ic { width:17px; height:17px; }
   .o-tm-angle { display:inline-flex; align-items:center; gap:2px; height:40px; padding:0 6px; border:1px solid rgba(var(--teinte),.14); border-radius:10px; background:rgba(var(--teinte),.04); color:var(--encre-2); }
   .o-tm-angle .o-studio-ic { width:14px; height:14px; }
-  .o-tm-angle input { width:34px; border:0; background:transparent; color:var(--encre-1); font:inherit; font-size:16px; text-align:right; -moz-appearance:textfield; }
+  .o-tm-angle input { width:34px; border:0; background:transparent; color:var(--encre-1); font:inherit; font-size:var(--fs-texte); text-align:right; -moz-appearance:textfield; }
   .o-tm-angle input::-webkit-inner-spin-button { display:none; }
   .o-tm-angle input:focus { outline:none; }
   .o-tm-angle:focus-within { box-shadow:var(--anneau); }
@@ -757,7 +759,7 @@
   .o-studio-lc-plus { display:flex; gap:6px; }
   .o-studio-lc-plus .o-studio-bouton { flex:none; padding:0 10px; position:relative; }
   .o-studio-lc-plus input[type=color] { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .o-studio-lc-pantone { flex:1; min-width:0; height:36px; padding:0 10px; box-sizing:border-box; font:inherit; font-size:14px; color:var(--encre-1); background:var(--zone); border:1px solid rgba(var(--teinte),.14); border-radius:var(--arrondi); }
+  .o-studio-lc-pantone { flex:1; min-width:0; height:36px; padding:0 10px; box-sizing:border-box; font:inherit; font-size:var(--fs-note); color:var(--encre-1); background:var(--zone); border:1px solid rgba(var(--teinte),.14); border-radius:var(--arrondi); }
   .o-studio-lc-pantone:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   /* LA BULLE D'UNE TEINTE : le nuancier OLDA, une autre, l'origine, ou la
      retirer du logo. */
@@ -863,7 +865,7 @@
   .o-studio-gauche { min-width:0; min-height:0; display:flex; flex-direction:column; background:var(--carte); border-right:1px solid var(--filet-carte); }
   .o-studio-gauche-corps { flex:1 1 auto; min-height:0; overflow:auto; padding:0 4px; }
   .o-studio-gauche-tete { display:flex; align-items:center; min-height:44px; padding:10px 16px 0; }
-  .o-studio-gauche-tete span { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--encre-2); }
+  .o-studio-gauche-tete span { font-size:var(--fs-mini); letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--encre-2); }
   .o-studio-gauche-vide { margin:0; padding:6px 16px 14px; font-size:var(--t-petit); color:var(--encre-3); }
   /* LA FICHE DU LOGO : la carte de l'article ouvert du BAT. */
   .o-studio-fiche { display:flex; align-items:center; gap:12px; margin:6px 12px 14px; padding:10px; border:1px solid rgba(var(--teinte),.14); border-radius:12px; background:rgba(var(--teinte),.04); }
@@ -876,7 +878,7 @@
   /* LE PIED : ouvrir un autre logo (le trait pointillé du BAT : il fait
      paraître quelque chose), fermer celui-ci. */
   .o-studio-gauche-pied { flex:none; display:flex; flex-direction:column; gap:8px; padding:12px 16px 14px; border-top:1px solid var(--filet-carte); }
-  .o-studio-ajouter { display:flex; align-items:center; justify-content:center; gap:8px; height:44px; width:100%; border:1px dashed rgba(var(--teinte),.3); border-radius:12px; background:transparent; color:var(--encre-1); font:inherit; font-size:13px; font-weight:var(--g-note); cursor:pointer; transition:background .12s, border-color .12s; }
+  .o-studio-ajouter { display:flex; align-items:center; justify-content:center; gap:8px; height:44px; width:100%; border:1px dashed rgba(var(--teinte),.3); border-radius:12px; background:transparent; color:var(--encre-1); font:inherit; font-size:var(--fs-note); font-weight:var(--g-note); cursor:pointer; transition:background .12s, border-color .12s; }
   .o-studio-ajouter:hover { background:rgba(var(--teinte),.05); border-color:rgba(var(--teinte),.5); }
   .o-studio-ajouter:focus-visible { outline:none; box-shadow:var(--anneau); }
   .o-studio-fermer { width:100%; justify-content:center; }
@@ -885,7 +887,7 @@
   .o-studio-panneau { border:0; border-left:1px solid var(--filet-carte); border-radius:0; background:var(--carte); }
   .o-studio-defile { padding:0 4px; }
   .o-studio-bloc { gap:10px; padding:14px 16px; }
-  .o-studio-bloc-tete b, .o-studio-insp-bloc .o-studio-bloc-tete b { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--encre-2); }
+  .o-studio-bloc-tete b, .o-studio-insp-bloc .o-studio-bloc-tete b { font-size:var(--fs-mini); letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--encre-2); }
   .o-studio-pied { padding:12px 16px 14px; border-radius:0; background:var(--carte); }
   .o-studio-ligne-ic { background:rgba(var(--teinte),.06); }
   .o-studio-bouton { border-color:rgba(var(--teinte),.12); background:rgba(var(--teinte),.04); }
@@ -899,7 +901,7 @@
   .o-studio-telecharger.o-studio-fait, .o-studio-telecharger.o-studio-fait:hover:not(:disabled) { color:#fff; }
   /* LES PUCES (les segments) : chacune son filet ; la choisie, claire. */
   .o-studio-segment { display:flex; flex-wrap:wrap; gap:6px; padding:0; border:0; background:transparent; }
-  .o-studio-segment > button, .o-studio-segment > label { flex:1 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 12px; box-sizing:border-box; border:1px solid rgba(var(--teinte),.14); border-radius:var(--pilule); background:transparent; color:var(--encre-1); font:inherit; font-size:13px; font-weight:var(--g-note); white-space:nowrap; cursor:pointer; box-shadow:none; transition:background .12s, border-color .12s, color .12s; }
+  .o-studio-segment > button, .o-studio-segment > label { flex:1 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 12px; box-sizing:border-box; border:1px solid rgba(var(--teinte),.14); border-radius:var(--pilule); background:transparent; color:var(--encre-1); font:inherit; font-size:var(--fs-note); font-weight:var(--g-note); white-space:nowrap; cursor:pointer; box-shadow:none; transition:background .12s, border-color .12s, color .12s; }
   .o-studio-segment > button:hover, .o-studio-segment > label:hover { color:var(--encre-1); border-color:rgba(var(--teinte),.28); }
   .o-studio-segment > button[aria-checked="true"], .o-studio-segment > label[aria-checked="true"], .o-studio-segment > button[aria-checked="true"]:hover, .o-studio-segment > label[aria-checked="true"]:hover { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:none; }
   .o-studio-segment > [aria-checked="true"] .o-studio-ic, .o-studio-segment > button[aria-checked="true"] .o-studio-ic { color:inherit; }
@@ -908,7 +910,7 @@
   .o-studio-segment input[type=color] { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:pointer; }
   /* LA COULEUR EN MENU DÉROULANT : la couleur choisie, un chevron ; ouvert,
      les teintes du logo et le nuancier. */
-  .o-studio-deroulant > summary { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px; border:1px solid rgba(var(--teinte),.14); border-radius:12px; background:rgba(var(--teinte),.04); list-style:none; cursor:pointer; font-size:14px; font-weight:var(--g-note); color:var(--encre-1); }
+  .o-studio-deroulant > summary { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px; border:1px solid rgba(var(--teinte),.14); border-radius:12px; background:rgba(var(--teinte),.04); list-style:none; cursor:pointer; font-size:var(--fs-note); font-weight:var(--g-note); color:var(--encre-1); }
   .o-studio-deroulant > summary::-webkit-details-marker { display:none; }
   .o-studio-deroulant > summary:hover { background:rgba(var(--teinte),.08); border-color:rgba(var(--teinte),.22); }
   .o-studio-deroulant > summary:focus-visible { outline:none; box-shadow:var(--anneau); }
@@ -929,11 +931,11 @@
      surtitre, un grand pourcentage, une barre ; un échec y reste. */
   .o-studio-prep { left:50%; top:50%; bottom:auto; width:min(380px, calc(100% - 32px)); transform:translate(-50%, -50%); padding:22px 24px 24px; border:0; border-radius:24px; background:var(--verre-carte); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 0 0 1px rgba(var(--teinte),.1), 0 24px 60px rgba(0,0,0,.55); }
   .o-studio-charge-tete { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .o-studio-charge-sur { margin:0; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--encre-2); font-weight:700; }
+  .o-studio-charge-sur { margin:0; font-size:var(--fs-mini); letter-spacing:.06em; text-transform:uppercase; color:var(--encre-2); font-weight:700; }
   .o-studio-charge-titre { margin:4px 0 0; font-size:var(--t-titre); font-weight:var(--g-forte); color:var(--encre-1); }
   .o-studio-charge-chiffre { display:flex; align-items:baseline; gap:2px; margin:14px 0 12px; color:var(--encre-1); font-variant-numeric:tabular-nums; }
   .o-studio-charge-chiffre b { font-size:64px; line-height:.9; font-weight:var(--g-forte); letter-spacing:-.045em; }
-  .o-studio-charge-chiffre span { font-size:24px; color:var(--encre-3); }
+  .o-studio-charge-chiffre span { font-size:var(--fs-grand); color:var(--encre-3); }
   .o-studio-charge-barre { height:6px; border-radius:var(--pilule); background:rgba(var(--teinte),.08); overflow:hidden; }
   .o-studio-charge-barre i { display:block; height:100%; border-radius:inherit; background:var(--action); transition:width .3s ease-out; }
   .o-studio-prep[data-echec] .o-studio-charge-barre i { background:var(--danger); }
@@ -948,8 +950,8 @@
   .o-studio-outil-tuile:focus-visible { outline:none; box-shadow:var(--anneau); }
   .o-studio-outil-tuile[inert] { opacity:.4; }
   .o-studio-outil-tuile > svg, .o-studio-outil-f { flex:none; width:18px; height:18px; color:var(--encre-1); }
-  .o-studio-outil-f { display:grid; place-items:center; border-radius:6px; background:#1dbf73; color:#fff; font-style:normal; font-weight:700; font-size:10px; letter-spacing:-.02em; }
-  .o-studio-outil-tuile b { font-size:13px; font-weight:var(--g-forte); line-height:1.25; }
+  .o-studio-outil-f { display:grid; place-items:center; border-radius:6px; background:#1dbf73; color:#fff; font-style:normal; font-weight:700; font-size:var(--fs-mini); letter-spacing:-.02em; }
+  .o-studio-outil-tuile b { font-size:var(--fs-note); font-weight:var(--g-forte); line-height:1.25; }
   .o-studio-reglages[hidden] { display:none !important; }
   /* Les puces du fond : chacune à sa largeur, comme le BAT. */
   .o-studio-puces > button, .o-studio-puces > label { flex:0 0 auto; }
