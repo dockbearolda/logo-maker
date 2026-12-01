@@ -406,7 +406,7 @@
     margin: 0; padding: env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
     background: var(--ob-fond); border: 0; border-bottom: 1px solid var(--ob-filet); border-radius: 0; box-shadow: none;
     color: var(--ob-encre);
-    font: 400 14px/1.25 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font: 400 var(--fs-note)/1.25 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
     letter-spacing: normal; -webkit-font-smoothing: antialiased;
   }
   .ob-barre .ob-outil { box-sizing: border-box; }
@@ -934,7 +934,7 @@
   .o-studio-charge-sur { margin:0; font-size:var(--fs-mini); letter-spacing:.06em; text-transform:uppercase; color:var(--encre-2); font-weight:700; }
   .o-studio-charge-titre { margin:4px 0 0; font-size:var(--t-titre); font-weight:var(--g-forte); color:var(--encre-1); }
   .o-studio-charge-chiffre { display:flex; align-items:baseline; gap:2px; margin:14px 0 12px; color:var(--encre-1); font-variant-numeric:tabular-nums; }
-  .o-studio-charge-chiffre b { font-size:64px; line-height:.9; font-weight:var(--g-forte); letter-spacing:-.045em; }
+  .o-studio-charge-chiffre b { font-size:64px; /* charte-ok : le grand chiffre du chargement */ line-height:.9; font-weight:var(--g-forte); letter-spacing:-.045em; }
   .o-studio-charge-chiffre span { font-size:var(--fs-grand); color:var(--encre-3); }
   .o-studio-charge-barre { height:6px; border-radius:var(--pilule); background:rgba(var(--teinte),.08); overflow:hidden; }
   .o-studio-charge-barre i { display:block; height:100%; border-radius:inherit; background:var(--action); transition:width .3s ease-out; }
