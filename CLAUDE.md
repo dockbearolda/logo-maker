@@ -1072,3 +1072,14 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   sa molette sans Ctrl). Ctrl/Cmd + / − / 0 (et le pavé numérique)
   zooment le logo ou le remettent en « Tout voir », jamais la page, même
   dans un champ. Ctrl + molette (le pincement) hors du plan ne fait rien.
+- **Deux colonnes, comme l'écran du BAT** (1er décembre 2026, « ça doit
+  fonctionner comme BAT Studio, une barre à gauche, une barre à droite,
+  pour uniformiser au maximum ») : à GAUCHE le logo, comme la commande du
+  BAT (`.o-studio-gauche`) — sa fiche (vignette, nom, tailles), Texte,
+  Retoucher ailleurs, et en pied « Ouvrir un logo » (le trait pointillé)
+  et « Fermer le logo », sortis de la barre du haut (toujours une seule
+  entrée pour ajouter un logo : la carte du plan vide, puis ce bouton) ;
+  au CENTRE le plan ; à DROITE les réglages de l'image (Ultra HD,
+  Version, Couleur, Fond), l'inspecteur, le PDF. Les largeurs du BAT :
+  264 et 340 px, 232 et 292 sous 1 280 px. Dans Analyser, le pied de
+  gauche se cache (le BAT ouvre et ferme ses logos).
