@@ -1083,3 +1083,16 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   Version, Couleur, Fond), l'inspecteur, le PDF. Les largeurs du BAT :
   264 et 340 px, 232 et 292 sous 1 280 px. Dans Analyser, le pied de
   gauche se cache (le BAT ouvre et ferme ses logos).
+- **Plusieurs logos ouverts** (1er décembre 2026, « supprime ça ici, on
+  doit permettre simplement d'ouvrir plusieurs logos ») : la colonne de
+  gauche liste les LOGOS (vignette, nom, tailles ; l'actif encadré), plus de
+  bloc Texte ni de « Fermer le logo » — chaque fiche a sa croix (le voisin
+  s'ouvre ; le dernier fermé, le plan vide). Le sélecteur (plusieurs
+  fichiers), le glissé, le collé AJOUTENT à la liste ; plusieurs d'un coup :
+  le premier s'ouvre. Passer à un autre logo garde celui qu'on quitte
+  (`garderLogo` : la photo de ses réglages, son historique, l'image de son
+  Ultra HD déjà faite, `hd`) ; au retour il est relu depuis son fichier puis
+  sa photo reposée (`restaurer`, `remettre`) — l'Ultra faite ne se refait
+  pas, une IA coupée en route repart. Un recadrage ou un fichier du BAT
+  remplace le fichier du logo actif. Le texte réécrit (l'outil Texte du
+  plan, T) a son bloc « Textes » à droite, montré dès qu'il y en a un.
