@@ -854,7 +854,32 @@
   .page { padding:0; }
   /* Toujours à la hauteur de la fenêtre, même basse (le cadre du dashboard,
      28/11/2026) : c'est le panneau qui défile, jamais la page. */
-  .o-studio { gap:0; grid-template-columns:minmax(0,1fr) 280px; min-height:0; }
+  /* DEUX COLONNES, COMME LE BAT (1er décembre 2026) : le logo à gauche
+     (sa commande), le plan au centre, les réglages à droite (l'inspecteur)
+     — les largeurs du BAT (--fiche-l 264, l'Analyser 340), un peu moins
+     dans le volet étroit. */
+  .o-studio { gap:0; grid-template-columns:264px minmax(0,1fr) 340px; min-height:0; }
+  @media (max-width:1279px) { .o-studio { grid-template-columns:232px minmax(0,1fr) 292px; } }
+  .o-studio-gauche { min-width:0; min-height:0; display:flex; flex-direction:column; background:var(--carte); border-right:1px solid var(--filet-carte); }
+  .o-studio-gauche-corps { flex:1 1 auto; min-height:0; overflow:auto; padding:0 4px; }
+  .o-studio-gauche-tete { display:flex; align-items:center; min-height:44px; padding:10px 16px 0; }
+  .o-studio-gauche-tete span { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--encre-2); }
+  .o-studio-gauche-vide { margin:0; padding:6px 16px 14px; font-size:var(--t-petit); color:var(--encre-3); }
+  /* LA FICHE DU LOGO : la carte de l'article ouvert du BAT. */
+  .o-studio-fiche { display:flex; align-items:center; gap:12px; margin:6px 12px 14px; padding:10px; border:1px solid rgba(var(--teinte),.14); border-radius:12px; background:rgba(var(--teinte),.04); }
+  .o-studio-fiche-vignette { flex:none; width:56px; height:56px; border-radius:8px; background:repeating-conic-gradient(#9aa0a6 0% 25%, #b3b8bd 0% 50%) 0 0 / 10px 10px; }
+  .o-studio-fiche-texte { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .o-studio-fiche-texte b { font-size:var(--t-corps); font-weight:var(--g-forte); color:var(--encre-1); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .o-studio-fiche-texte span { font-size:var(--t-petit); line-height:1.35; color:var(--encre-2); font-variant-numeric:tabular-nums; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .o-studio-gauche .o-studio-bloc { border-top:1px solid var(--filet-carte); }
+  .o-studio-gauche .o-studio-outils { grid-template-columns:1fr; }
+  /* LE PIED : ouvrir un autre logo (le trait pointillé du BAT : il fait
+     paraître quelque chose), fermer celui-ci. */
+  .o-studio-gauche-pied { flex:none; display:flex; flex-direction:column; gap:8px; padding:12px 16px 14px; border-top:1px solid var(--filet-carte); }
+  .o-studio-ajouter { display:flex; align-items:center; justify-content:center; gap:8px; height:44px; width:100%; border:1px dashed rgba(var(--teinte),.3); border-radius:12px; background:transparent; color:var(--encre-1); font:inherit; font-size:13px; font-weight:var(--g-note); cursor:pointer; transition:background .12s, border-color .12s; }
+  .o-studio-ajouter:hover { background:rgba(var(--teinte),.05); border-color:rgba(var(--teinte),.5); }
+  .o-studio-ajouter:focus-visible { outline:none; box-shadow:var(--anneau); }
+  .o-studio-fermer { width:100%; justify-content:center; }
   .o-studio-scene { border:0; border-radius:0; background:var(--scene); }
   .o-studio-accueil { background:transparent; }
   .o-studio-panneau { border:0; border-left:1px solid var(--filet-carte); border-radius:0; background:var(--carte); }
