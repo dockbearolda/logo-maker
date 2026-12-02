@@ -1065,6 +1065,15 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   montrer (`montrerDeroulant`) ; le studio n'a plus de hauteur minimale
   (le cadre bas du dashboard : la page ne défile jamais, le panneau si).
   Ne pas redonner de défilement propre à un menu du panneau.
+  1er décembre 2026 (« la bulle des couleurs ne fonctionne pas, je veux un
+  truc ultra fluide et stylé ») : flottante, la bulle d'un logo aux
+  nombreuses teintes passait encore sous « Télécharger » — le panneau ne
+  défile pas jusqu'à ce qui flotte. Couleur et Fond SE DÉPLIENT DANS LE
+  PANNEAU (la hauteur animée, `::details-content`, 260 ms), le panneau
+  défile jusqu'à eux ; un seul ouvert, Échap les replie, un clic ailleurs
+  non (le panneau bougerait sous la souris). Les teintes du logo en grille,
+  le nuancier qui glisse en place quand une teinte s'ouvre (`data-neuf`).
+  Ne pas les refaire flotter.
 - **Le zoom ne zoome que le logo** (24 novembre 2026, « ça ne doit jamais
   bouger la fenêtre ou zoomer la fenêtre, c'est le logo qui zoome ») : la
   molette zoome le logo sous la souris PARTOUT sur le plan (la scène, sa
