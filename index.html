@@ -945,6 +945,9 @@
   .o-studio-chevron { transition:rotate .22s cubic-bezier(.2,.7,.2,1), margin .22s; }
   .o-studio-deroulant-corps { display:flex; flex-direction:column; gap:12px; margin-top:8px; padding:12px; box-sizing:border-box; border:1px solid rgba(var(--teinte),.1); border-radius:16px; background:rgba(var(--teinte),.025); }
   .o-studio-deroulant-corps .o-studio-lc { padding-top:0; border-top:0; }
+  /* La broderie, au pied du volet Couleur, sous un filet. */
+  .o-studio-deroulant-corps > .o-studio-ligne { min-height:44px; padding-top:8px; border-top:1px solid rgba(var(--teinte),.1); }
+  .o-studio-deroulant-corps > .o-studio-lc[hidden] + .o-studio-ligne { padding-top:0; border-top:0; }
   /* LES TEINTES DU LOGO : une grille régulière, chacune grossit sous la
      souris ; celle qu'on change porte un anneau. */
   .o-studio-lc-teintes { display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:6px; }

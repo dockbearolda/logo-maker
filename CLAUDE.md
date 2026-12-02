@@ -1074,6 +1074,9 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   non (le panneau bougerait sous la souris). Les teintes du logo en grille,
   le nuancier qui glisse en place quand une teinte s'ouvre (`data-neuf`).
   Ne pas les refaire flotter.
+  LA BRODERIE EST DANS LE VOLET COULEUR (1er décembre 2026, « la broderie
+  doit être dans les couleurs, absolument ») : son interrupteur au pied du
+  volet, sous les teintes ; fermé, le volet dit « · Brodé ».
 - **Le zoom ne zoome que le logo** (24 novembre 2026, « ça ne doit jamais
   bouger la fenêtre ou zoomer la fenêtre, c'est le logo qui zoome ») : la
   molette zoome le logo sous la souris PARTOUT sur le plan (la scène, sa
