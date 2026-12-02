@@ -672,6 +672,8 @@
   .o-studio-lc[hidden] { display:none; }
   .o-studio-lc-tete { display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:var(--t-petit); }
   .o-studio-lc-tete span { color:var(--encre-2); }
+  .o-studio-lc-tete { flex-wrap:wrap; row-gap:2px; }
+  .o-studio-lc-tete b { white-space:nowrap; }
   .o-studio-lc-teintes { display:flex; flex-wrap:wrap; gap:6px; }
   .o-studio-lc-teintes .o-studio-teinte { width:44px; height:44px; }
   .o-studio-lc-teintes .o-studio-teinte i { width:30px; height:30px; }
@@ -929,15 +931,42 @@
   .o-studio-deroulant-pastille { flex:none; width:18px; height:18px; border-radius:50%; background:conic-gradient(#e4032c, #ffeb00, #3aaa35, #00adba, #004f9f, #d2c5e2, #e4032c); box-shadow:inset 0 0 0 1px rgba(var(--teinte),.25); }
   .o-studio-chevron { width:7px; height:7px; margin:0 2px 3px; border-right:1.5px solid var(--encre-2); border-bottom:1.5px solid var(--encre-2); rotate:45deg; }
   .o-studio-deroulant[open] .o-studio-chevron { rotate:225deg; margin-bottom:-3px; }
-  /* Flottant (22/11/2026) : ouvrir Couleur ou Fond ne pousse plus le panneau,
-     l'écran ne bouge pas. Sans défilement à lui (28/11/2026, « pas accès au
-     transparent ») : il défile avec le panneau, la molette posée dessus
-     fait défiler le panneau, et le panneau l'amène en entier à l'écran
-     (`montrerDeroulant`, lib/studio-detourage.js). */
-  .o-studio-deroulant { position:relative; }
-  /* 12 px de panneau à défiler sous le menu : il ne touche pas le pied. */
-  .o-studio-deroulant-corps::after { content:''; position:absolute; top:100%; left:0; width:1px; height:12px; pointer-events:none; }
-  .o-studio-deroulant-corps { position:absolute; z-index:30; top:calc(100% + 6px); left:0; right:0; display:flex; flex-direction:column; gap:12px; padding:12px; box-sizing:border-box; border:1px solid rgba(var(--teinte),.12); border-radius:18px; background:var(--surface); box-shadow:var(--ombre-flottant); }
+  /* DANS LE PANNEAU, PLUS FLOTTANT (1er décembre 2026, « la bulle des
+     couleurs ne fonctionne pas, je veux un truc ultra fluide et stylé ») :
+     la bulle flottait au-dessus du panneau ; sur un logo aux nombreuses
+     teintes son bas passait sous « Télécharger », hors de portée — le
+     panneau ne défile pas jusqu'à ce qui flotte. Le volet se déplie dans
+     le panneau (la hauteur s'anime, `::details-content`), le panneau défile
+     jusqu'à lui (`montrerDeroulant`). Toujours sans défilement à lui. */
+  .o-studio-deroulant { interpolate-size:allow-keywords; }
+  .o-studio-deroulant::details-content { height:0; overflow:clip; opacity:0; transition:height .26s cubic-bezier(.2,.7,.2,1), opacity .2s ease, content-visibility .26s allow-discrete; }
+  .o-studio-deroulant[open]::details-content { height:auto; opacity:1; }
+  .o-studio-deroulant[open] > summary { border-color:rgba(var(--teinte),.24); background:rgba(var(--teinte),.07); }
+  .o-studio-chevron { transition:rotate .22s cubic-bezier(.2,.7,.2,1), margin .22s; }
+  .o-studio-deroulant-corps { display:flex; flex-direction:column; gap:12px; margin-top:8px; padding:12px; box-sizing:border-box; border:1px solid rgba(var(--teinte),.1); border-radius:16px; background:rgba(var(--teinte),.025); }
+  .o-studio-deroulant-corps .o-studio-lc { padding-top:0; border-top:0; }
+  /* LES TEINTES DU LOGO : une grille régulière, chacune grossit sous la
+     souris ; celle qu'on change porte un anneau. */
+  .o-studio-lc-teintes { display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:6px; }
+  .o-studio-lc-teintes .o-studio-teinte { width:100%; aspect-ratio:1; height:auto; border-radius:12px; transition:transform .16s cubic-bezier(.2,.7,.2,1), border-color .16s, box-shadow .16s; }
+  .o-studio-lc-teintes .o-studio-teinte i { width:68%; height:68%; border-radius:9px; transition:transform .16s cubic-bezier(.2,.7,.2,1); }
+  .o-studio-lc-teintes .o-studio-teinte:hover { transform:translateY(-1px); }
+  .o-studio-lc-teintes .o-studio-teinte:hover i { transform:scale(1.08); }
+  .o-studio-lc-teintes .o-studio-teinte:active { transform:scale(.95); }
+  .o-studio-lc-teintes .o-studio-teinte.o-studio-ouverte { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+  .o-studio-lc-teintes .o-studio-teinte:focus-visible { outline:none; box-shadow:var(--anneau); }
+  /* LE NUANCIER de la teinte choisie : il glisse en place à l'ouverture. */
+  .o-studio-lc-choix { padding:10px; border-radius:12px; background:var(--surface); box-shadow:0 0 0 1px rgba(var(--teinte),.1); }
+  .o-studio-lc-choix[data-neuf] { animation:o-studio-lc-vient .22s cubic-bezier(.2,.7,.2,1); }
+  @keyframes o-studio-lc-vient { from { opacity:0; transform:translateY(-6px); } }
+  .o-studio-lc-choix .o-studio-pastilles { grid-template-columns:repeat(auto-fill, minmax(30px, 1fr)); gap:4px; }
+  .o-studio-lc-choix .o-studio-pastilles button { height:32px; border-radius:50%; transition:background .14s, box-shadow .14s; }
+  .o-studio-lc-choix .o-studio-pastilles i { width:22px; height:22px; transition:transform .16s cubic-bezier(.2,.7,.2,1); }
+  .o-studio-lc-choix .o-studio-pastilles button:hover i { transform:scale(1.18); }
+  .o-studio-lc-choix .o-studio-pastilles button:active i { transform:scale(.92); }
+  .o-studio-lc-choix .o-studio-pastilles button[aria-current="true"] { border-color:transparent; box-shadow:0 0 0 2px var(--accent); }
+  .o-studio-lc-choix .o-studio-pastilles button:focus-visible { outline:none; box-shadow:var(--anneau); }
+  @media (prefers-reduced-motion: reduce) { .o-studio-deroulant::details-content, .o-studio-chevron, .o-studio-lc-teintes .o-studio-teinte, .o-studio-lc-teintes .o-studio-teinte i, .o-studio-lc-choix .o-studio-pastilles i { transition:none; } .o-studio-lc-choix[data-neuf] { animation:none; } }
   /* LE CHARGEMENT : la barre seule, comme l'enregistrement du BAT — un
      surtitre, un grand pourcentage, une barre ; un échec y reste. */
   .o-studio-prep { left:50%; top:50%; bottom:auto; width:min(380px, calc(100% - 32px)); transform:translate(-50%, -50%); padding:22px 24px 24px; border:0; border-radius:24px; background:var(--verre-carte); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 0 0 1px rgba(var(--teinte),.1), 0 24px 60px rgba(0,0,0,.55); }
