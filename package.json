@@ -1,5 +1,5 @@
 {
-  "name": "logo-maker-olda",
+  "name": "logo-maker",
   "private": true,
   "description": "Le Logo maker d'OLDA, seul — en ligne sur Cloudflare Workers, et sur https://olda-dashboard.dockbear.workers.dev/logo-maker/",
   "type": "module",
