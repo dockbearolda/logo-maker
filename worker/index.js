@@ -12,7 +12,17 @@ const ISOLATION = {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname.startsWith('/olda-bat/')) return relaisBat(request, env, 'logo.myolda.com');
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/olda-bat/')) return relaisBat(request, env, 'logo.myolda.com');
+    if (url.pathname === '/' || url.pathname === '/index.html') {
+      // L'ANCIENNE ADRESSE (logo-maker.dockbear.workers.dev) : ouverte en onglet, elle renvoie vers logo.myolda.com, derrière
+      // Cloudflare Access (le jeton du pont ?bat=… suit). Dans un cadre (la baguette de BAT Studio), elle sert toujours la page.
+      if (url.hostname.endsWith('.workers.dev') && request.headers.get('Sec-Fetch-Dest') === 'document') return Response.redirect('https://logo.myolda.com' + url.pathname + url.search, 302);
+      const r = await env.ASSETS.fetch(request);
+      const h = new Headers(r.headers);
+      for (const [k, v] of Object.entries(ISOLATION)) h.set(k, v);
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     let cle;
     try { cle = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, ''); } catch { return new Response('Introuvable.', { status: 404 }); }
