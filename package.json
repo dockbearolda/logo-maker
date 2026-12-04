@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node serveur.mjs",
-    "test": "node --test 'lib/*.test.mjs' serveur.test.mjs && npm run charte",
+    "test": "node --test test/relais-bat.test.mjs && node --test 'lib/*.test.mjs' serveur.test.mjs && npm run charte",
     "cf:build": "node scripts/build-cf.mjs",
     "cf:deploy": "node scripts/build-cf.mjs && npx wrangler deploy",
     "banc": "node outils/banc-octets.mjs",

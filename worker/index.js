@@ -1,5 +1,7 @@
 // Logo maker sur Cloudflare : les pages sont des fichiers statiques (dist-cf/). Ce Worker ne répond qu'à ce que les
-// fichiers statiques n'ont pas : les modèles d'IA trop gros pour eux (> 25 Mio), gardés dans R2.
+// fichiers statiques n'ont pas : les modèles d'IA trop gros pour eux (> 25 Mio), gardés dans R2, et le relais de la bulle
+// vers BAT Studio (/olda-bat, worker/relais-bat.js).
+import { relaisBat } from './relais-bat.js';
 const TYPES = { '.onnx': 'application/octet-stream', '.wasm': 'application/wasm', '.pth': 'application/octet-stream' };
 const ISOLATION = {
   'X-Content-Type-Options': 'nosniff',
@@ -10,6 +12,7 @@ const ISOLATION = {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname.startsWith('/olda-bat/')) return relaisBat(request, env, 'logo.myolda.com');
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     let cle;
     try { cle = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, ''); } catch { return new Response('Introuvable.', { status: 404 }); }
