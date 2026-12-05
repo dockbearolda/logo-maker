@@ -13,6 +13,7 @@
     "cf:deploy": "node scripts/build-cf.mjs && npx wrangler deploy",
     "banc": "node outils/banc-octets.mjs",
     "banc:bout": "node outils/banc-bout.mjs",
-    "charte": "node scripts/controle-charte.mjs index.html lib"
+    "charte": "node scripts/controle-charte.mjs --montagne index.html lib",
+    "charte:maj": "curl -fsS https://olda-dashboard.dockbear.workers.dev/controle-charte.mjs -o scripts/controle-charte.mjs"
   }
 }
