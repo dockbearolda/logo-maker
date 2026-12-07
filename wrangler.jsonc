@@ -2,7 +2,9 @@
   "name": "logo-maker",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./dist-cf", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/olda-bat/*"] },
+  // La version publiée, lue par GET /version : mise-a-jour.js (Dashboard) met l'appli des collègues à jour toute seule.
+  "version_metadata": { "binding": "VERSION" },
+  "assets": { "directory": "./dist-cf", "binding": "ASSETS", "run_worker_first": ["/version", "/", "/index.html", "/olda-bat/*"] },
   "r2_buckets": [{ "binding": "MODELES", "bucket_name": "logo-maker-modeles" }],
   // L'adresse de l'équipe, derrière Cloudflare Access (03/12/2026).
   "routes": [{ "pattern": "logo.myolda.com", "custom_domain": true }],

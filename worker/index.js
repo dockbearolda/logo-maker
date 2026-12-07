@@ -12,6 +12,9 @@ const ISOLATION = {
 
 export default {
   async fetch(request, env) {
+    // LA VERSION PUBLIÉE (07/12/2026) : mise-a-jour.js (Dashboard, chargé par barre.js) la compare à celle de la page ouverte
+    // et met l'appli des collègues à jour toute seule (toast si quelqu'un est devant, sinon à la prochaine absence).
+    if (new URL(request.url).pathname === '/version') return new Response(JSON.stringify({ id: env.VERSION.id }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     const url = new URL(request.url);
     if (url.pathname.startsWith('/olda-bat/')) return relaisBat(request, env, 'logo.myolda.com');
     if (url.pathname === '/' || url.pathname === '/index.html') {
