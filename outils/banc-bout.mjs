@@ -97,7 +97,7 @@ if (process.argv[2] === '--mesurer') {
         const t0 = performance.now()
         const d = decider({ data: img.data, largeur: img.largeur, hauteur: img.hauteur, echelle: 1 }, { largeur: img.largeur, hauteur: img.hauteur })
         const aPlat = d.genre === 'logo' && !d.matiere
-        /* Avec l'IA : l'image que trace l'app après « Logo maker » (l'Ultra). */
+        /* Avec l'IA : l'image que trace l'app après « Logo Maker » (l'Ultra). */
         const hd = ia ? await ia(img, d, aPlat) : img
         const det = detourer(hd.data, hd.largeur, hd.hauteur, { tolerance: TOLERANCE, interieur: true }, 1)
         const m = vectoriserLisse(det.data, hd.largeur, hd.hauteur, { fonds: det.fonds || [], source: hd.data, alpha: true, lissage: 70, trouer: false, geometrie: true, miettes: true, origine: Math.max(img.largeur, img.hauteur), nuances: true, mono: false, memo: {}, aPlat })
@@ -154,7 +154,7 @@ if (process.argv[2] === '--mesurer') {
   process.exit(0)
 }
 
-/* L'IA DE L'APP EN NODE (`--ia`) : ce que fait « Logo maker » sur la carte
+/* L'IA DE L'APP EN NODE (`--ia`) : ce que fait « Logo Maker » sur la carte
    graphique (lib/detourage-travail.js, `nettoyer` puis `garder`) — le flou
    retiré si le graphiste le mesure, l'Ultra du modèle OLDA en quatre
    orientations (le general en huit pour une matière), puis `recaler`,

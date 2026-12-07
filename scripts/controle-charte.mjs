@@ -15,10 +15,11 @@
 //
 // LES RÈGLES DE BASE (toutes les applis) :
 //   taille de texte en px hors des 5 jetons · arrondi en dur · graisse hors
-//   400/600/700 · ancien jeton · alert/confirm/prompt.
+//   400/600/700 · ancien jeton · ancien nom d'appli · alert/confirm/prompt.
 // LES RÈGLES MONTAGNE (une appli passée à Montagne, --montagne) :
 //   couleur en dur · ombre en dur · jeton partagé redéclaré · texte coupé « … » ·
-//   mode sombre · accordéon <details>.
+//   mode sombre · accordéon <details> · bouton « Nouveau … » qui n'est pas .olda-nouveau ·
+//   .olda-nouveau hors de .olda-cote__tete · .olda-ajouter au pied d'une colonne (il va en haut à gauche).
 //
 // Exception voulue (document imprimé, dessin sur canvas, PDF, e-mail…) : écrire
 // « charte-ok » en commentaire sur la même ligne, avec la raison. Un fichier
@@ -106,6 +107,14 @@ const REGLES = [
     test: (ligne) => /var\(--(?:taille|arrondi)-/.test(ligne),
   },
   {
+    // UN NOM PAR APPLI (07/12/2026, Charlie) : BAT Studio · Stock textile · Devis textile · Collections ·
+    // Logo Maker · Cotes DTF · Pressage · Fast White · Chiffrage · Tarif Laser · Trotec Maker ·
+    // Gabarit Trotec · Consommables · Planning · Dashboard. Les anciens noms ne reviennent plus.
+    nom: 'ancien nom d\'appli',
+    conseil: 'Trotec Maker, Fast White, Collections, Devis textile, Stock textile, Logo Maker, Tarif Laser (« Nom · OLDA » dans l\'onglet)',
+    test: (ligne) => /Gabarits [Ll]aser|Planche DTF|Catalogue OLDA|Logo maker|Tarif laser|Devis rapide|OLDA · Devis textile|<title>Stock · OLDA/.test(ligne),
+  },
+  {
     nom: 'fenêtre native',
     conseil: 'oldaMessages.confirmer / toast / demander',
     test(ligne) {
@@ -162,6 +171,17 @@ const REGLES = [
     conseil: 'jamais d\'accordéon : des étapes, ou le rare dans le menu « ⋯ »',
     test: (ligne) => /<details\b/.test(ligne),
   },
+  {
+    // LE bouton qui crée est le même partout (05/12/2026) : un bouton dont le texte commence par
+    // « Nouveau / Nouvelle / Nouvel » (avec ou sans « + ») doit porter la classe olda-nouveau.
+    montagne: true,
+    nom: 'bouton « Nouveau » maison',
+    conseil: 'class="olda-nouveau" (trait pointillé, en haut à gauche, identique partout), voir olda-composants.css',
+    test(ligne, sel, f) {
+      if (!/\.(html|js|mjs|jsx|tsx|ts)$/.test(f) || /olda-nouveau/.test(ligne)) return false;
+      return /<button\b[^>]*>\s*(?:<[^>]+>\s*)*(?:\+\s*)?(?:Nouveau|Nouvelle|Nouvel)\b/i.test(ligne);
+    },
+  },
 ].filter((r) => MONTAGNE || !r.montagne);
 
 let fautes = 0;
@@ -180,6 +200,25 @@ for (const racine of racines) {
         }
       }
     });
+    // LA PLACE DES BOUTONS (05/12/2026) : « Nouveau … » seul dans l'en-tête de la colonne de gauche
+    // (.olda-cote__tete) ; « Ajouter … » EN HAUT À GAUCHE (Charlie, 05/12/2026 : « l'ajout d'un article doit être
+    // en haut à gauche »), en tête du corps de la colonne, au-dessus de la liste qu'il remplit — plus jamais au pied.
+    if (MONTAGNE && /\.(html|js|mjs|jsx|tsx|ts)$/.test(f) && !lignes.slice(0, 30).some((l) => l.includes('charte-ok: fichier'))) {
+      const texte = lignes.join('\n');
+      for (const m of texte.matchAll(/<button\b[^>]*\bclass="[^"]*\bolda-(nouveau|ajouter)\b/g)) {
+        const [, qui] = m;
+        const ligne = texte.slice(0, m.index).split('\n').length;
+        if (lignes[ligne - 1].includes('charte-ok')) continue;
+        const dans = (parent) => new RegExp(`class="[^"]*\\b${parent}\\b[^"]*"[^>]*>\\s*$`).test(texte.slice(0, m.index));
+        const ok = qui === 'nouveau' ? dans('olda-cote__tete') : !dans('olda-cote__pied');
+        if (ok) continue;
+        fautes++;
+        const conseil = qui === 'nouveau'
+          ? 'seul, premier enfant de class="olda-cote__tete" (colonne de gauche), le même x/y partout'
+          : 'en haut de la colonne de gauche, en tête de class="olda-cote__corps" (sous son étape s\'il y en a une), au-dessus de la liste — jamais au pied';
+        console.log(`${relative(process.cwd(), f)}:${ligne}  place du bouton « ${qui === 'nouveau' ? 'Nouveau' : 'Ajouter'} » → ${conseil} ; voir olda-composants.css\n    ${lignes[ligne - 1].trim().slice(0, 140)}`);
+      }
+    }
   }
 }
 

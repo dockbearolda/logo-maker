@@ -1,6 +1,6 @@
 /* =============================================================== LE SERVEUR
    Serveur LOCAL (en ligne, c'est Cloudflare Workers : worker/, wrangler.jsonc).
-   Le Logo maker reste des pages statiques — tout se calcule dans le
+   Le Logo Maker reste des pages statiques — tout se calcule dans le
    navigateur, rien n'arrive ici — : ce serveur ne fait que les servir, sans
    paquet. `node serveur.mjs` (`npm start`, le port dans PORT ; l'aperçu
    `logo-maker` aussi).
@@ -152,5 +152,5 @@ export function serveur(racine = RACINE) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT) || 8130
-  serveur().listen(port, () => console.log('Logo maker : http://localhost:' + port + '/'))
+  serveur().listen(port, () => console.log('Logo Maker : http://localhost:' + port + '/'))
 }

@@ -1,6 +1,6 @@
-# Logo maker · OLDA
+# Logo Maker · OLDA
 
-Le Logo maker de l'Atelier OLDA, seul : un logo ou une photo se dépose, le
+Le Logo Maker de l'Atelier OLDA, seul : un logo ou une photo se dépose, le
 fond part (un fichier flou est d'abord rendu net ; un imprimé photographié
 sur un tissu ombré part en entier, plis compris) — ou reste, d'un clic
 sur « Entier » : une pochette d'album, une affiche, gardées en
@@ -65,7 +65,7 @@ GitHub Pages se met à jour tout seul au push.
 ## D'où il vient
 
 Il est sorti le 29 septembre 2026 du comptoir OLDA Print Studio (dépôt
-`OLDA-Print-Studio`, écran « Logo maker »), où le même studio continue de
+`OLDA-Print-Studio`, écran « Logo Maker »), où le même studio continue de
 vivre. `node outils/logo-maker-statique.mjs <ce dossier>`, lancé depuis ce
 dépôt-là, ramène ici le studio du comptoir : il **remplace** `index.html`,
 `favicon.svg`, `lib/` et `vendor/` — `git diff` montre ce qui change avant

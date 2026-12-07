@@ -1,4 +1,4 @@
-// Logo maker sur Cloudflare : les pages sont des fichiers statiques (dist-cf/). Ce Worker ne répond qu'à ce que les
+// Logo Maker sur Cloudflare : les pages sont des fichiers statiques (dist-cf/). Ce Worker ne répond qu'à ce que les
 // fichiers statiques n'ont pas : les modèles d'IA trop gros pour eux (> 25 Mio), gardés dans R2, et le relais de la bulle
 // vers BAT Studio (/olda-bat, worker/relais-bat.js).
 import { relaisBat } from './relais-bat.js';
