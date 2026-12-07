@@ -6,7 +6,7 @@
   "r2_buckets": [{ "binding": "MODELES", "bucket_name": "logo-maker-modeles" }],
   // L'adresse de l'équipe, derrière Cloudflare Access (03/12/2026).
   "routes": [{ "pattern": "logo.myolda.com", "custom_domain": true }],
-  // Sans cette ligne, ajouter une route coupe l'adresse workers.dev (wrangler) : BAT Studio y ouvre Logo maker (pont, baguette).
+  // Sans cette ligne, ajouter une route coupe l'adresse workers.dev (wrangler) : BAT Studio y ouvre Logo Maker (pont, baguette).
   "workers_dev": true,
   // Pas d'adresse de préversion : une ancienne version y tournerait encore avec son ancien code.
   "preview_urls": false,

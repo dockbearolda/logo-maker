@@ -1,7 +1,7 @@
 /* LE BANC DES POLICES (lib/polices.js, `choisirPolices`) : des mots écrits
    dans des polices connues de la réserve (vendor/polices/index.json, les
    fichiers pris sur jsDelivr et gardés dans node_modules/.polices-cache/),
-   rendus en pixels comme le Logo maker les voit (quatre sous-pixels,
+   rendus en pixels comme le Logo Maker les voit (quatre sous-pixels,
    plein à la moitié), puis reconnus. Mesure : la famille retrouvée en
    tête — ou une jumelle, le même dessin à 0,005 près —, dans les cinq, et
    sa graisse juste. Pour juger un changement du choix (CLAUDE.md) :
@@ -14,7 +14,7 @@
    choisi), DEBUG_POLICE=id (le rang de cette famille à chaque étape).
    LES POLICES DU POSTE (1er octobre 2026, lib/polices-poste.js) : POSTE=1
    ajoute à la réserve celles de ce Mac (/System/Library/Fonts, ses
-   collections défaites), comme Chrome les prête au Logo maker ;
+   collections défaites), comme Chrome les prête au Logo Maker ;
    TIRAGE=poste écrit les mots dans des familles du poste (Futura, Gill
    Sans, Helvetica…) plutôt que de Google — sans POSTE=1, aucune ne peut
    être reconnue : c'est la mesure d'avant. */
@@ -38,7 +38,7 @@ const google = familles.slice()
 
 const { parse } = await import('../vendor/opentype.min.mjs')
 
-/* Les polices de ce Mac, défaites et mesurées comme dans le Logo maker. */
+/* Les polices de ce Mac, défaites et mesurées comme dans le Logo Maker. */
 const posteOctets = new Map()
 let poste = []
 if (process.env.POSTE === '1' || process.env.TIRAGE === 'poste') {

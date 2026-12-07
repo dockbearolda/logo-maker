@@ -1,9 +1,9 @@
 TABLETTE: non
 CHARTE: Montagne
 
-# Logo maker · OLDA
+# Logo Maker · OLDA
 
-Le Logo maker du comptoir OLDA Print Studio, sorti seul le 29 septembre 2026
+Le Logo Maker du comptoir OLDA Print Studio, sorti seul le 29 septembre 2026
 (voir README.md). Pages statiques, EN LIGNE SUR CLOUDFLARE WORKERS :
 https://logo-maker.dockbear.workers.dev/ (`wrangler.jsonc`, `worker/`, les
 gros modèles dans le R2 `logo-maker-modeles`). **Railway, c'est terminé pour
@@ -292,7 +292,7 @@ changement qui ne devait rien toucher : zéro écart.
 - **Piloté par le BAT** (`ecouterPilote`, 18 novembre 2026, « c'est
   vraiment trop long ») : l'Ultra n'y avait que 15 s de budget — revenu à
   `ULTRA_AUTO` (60 s) le 22 novembre 2026 (« il y a encore quelques jours
-  Logo maker me mettait les logos en Ultra HD, je veux que ça revienne ») ;
+  Logo Maker me mettait les logos en Ultra HD, je veux que ça revienne ») ;
   au-delà, « Passer en Ultra HD · temps » est visible dans « Retoucher le
   logo » (il était resté caché dans les anciens réglages) ; `version: 'auto'` prend la version du graphiste
   (vecteur pour un logo à plat, détouré sinon) ; chaque réponse emporte la
@@ -796,7 +796,7 @@ PDF « RIP » à part).
 
 ## Piloté par le BAT (17 novembre 2026)
 
-`?pilote=<adresse du BAT>` : le BAT charge Logo maker dans un cadre invisible
+`?pilote=<adresse du BAT>` : le BAT charge Logo Maker dans un cadre invisible
 et lui envoie le logo par messages (`ecouterPilote`, lib/studio-detourage.js ;
 `piloteDepuis`, lib/pont-bat.js). « Améliorer l'image » et « Améliorer la
 netteté » toujours ensemble ; `vecteur` = tout le fond (creux compris),
@@ -817,7 +817,7 @@ bat-studio, `src/js/vuereelle.js` et `src/css/logos.css` (classes `vr-*`).
   zoom ne bouge que le logo (`E.vue`). « Tout voir » remplit la presse
   (`ajuster`). La taille imprimée en pastille sous le logo, rouge au-delà
   de la laize ou de la presse.
-- **Le panneau, rien d'autre** : RETOUCHER LE LOGO (Logo maker : la main
+- **Le panneau, rien d'autre** : RETOUCHER LE LOGO (Logo Maker : la main
   rendue au graphiste et « Améliorer l'image » d'office, `logoMaker` ;
   ChatGPT : le prompt sur mesure du BAT, copié dans `lib/prompt-chatgpt.js`
   — une retouche là-bas se reporte ici ; Fiverr), COULEUR en menu déroulant
@@ -829,7 +829,7 @@ bat-studio, `src/js/vuereelle.js` et `src/css/logos.css` (classes `vr-*`).
   d'un élément cliqué remplace encore le panneau. En bas : le PDF (ou
   « Renvoyer au BAT »), la disquette -04_MAKER, « Plus » (la taille DTF en
   tête, puis les autres formats).
-- **Le chargement : la barre seule** (`dessinerPrep`), comme Logo maker
+- **Le chargement : la barre seule** (`dessinerPrep`), comme Logo Maker
   dans le BAT — surtitre, nom du fichier, grand pourcentage, barre (la
   moyenne des étapes, sans jamais reculer) ; plus de liste d'étapes ni de
   durées (remplace « Le calcul se lit étape par étape »). Un échec y reste
@@ -837,7 +837,7 @@ bat-studio, `src/js/vuereelle.js` et `src/css/logos.css` (classes `vr-*`).
 - **Aucun code couleur à l'écran** : une teinte hors nuancier se dit par
   sa famille (`H.nomTeinte`, « Rouge foncé »).
 
-## Logo maker simplifié (21 novembre 2026)
+## Logo Maker simplifié (21 novembre 2026)
 
 « À l'ouverture, garde le logo en un seul bloc exploitable sans forcer la
 vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
@@ -864,10 +864,10 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   Image. Le même fichier donne le même PDF, octet pour octet. Côté BAT,
   Analyser et Améliorer renvoient toujours la même source (le fichier reçu),
   jamais le PDF déjà refait (bat-studio, `sourceMaker`).
-- **Logo maker ne se lance plus tout seul : le logo s'ouvre TEL QUEL**
-  (24 novembre 2026, « Logo maker ne doit plus se lancer tout seul » ;
+- **Logo Maker ne se lance plus tout seul : le logo s'ouvre TEL QUEL**
+  (24 novembre 2026, « Logo Maker ne doit plus se lancer tout seul » ;
   « j'ai un logo vecto que je veux mettre en HD, je n'ai pas besoin de
-  mettre Logo maker »). À l'ouverture (studio et Analyser) : fond
+  mettre Logo Maker »). À l'ouverture (studio et Analyser) : fond
   « Entier » (rien ne part), aucune IA, aucune netteté, AUCUN TRACÉ : tout
   fichier en Détouré, un SVG, PDF, AI compris (27 novembre 2026, « j'ouvre
   mon logo pour seulement le passer en HD et ça me le vectorise
@@ -876,12 +876,12 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   (`vueChoisie`, `fondChoisi`, `creuxChoisi`) : ni le tracé, ni l'IA, ni
   Annuler ne le redécident. Le graphiste lit le fichier (`decision`), mais
   sa décision — version, fond, creux, IA, et le tracé d'office d'un logo à
-  plat ci-dessus — ne s'applique qu'au clic sur « Logo maker »
+  plat ci-dessus — ne s'applique qu'au clic sur « Logo Maker »
   (`logoMaker`). « Passer en Ultra HD » n'agrandit que l'image. Piloté par
   le BAT (« Améliorer », `E.pilote`), la décision s'applique d'office. Ce
   qui précède sur « le graphiste choisit la version à l'ouverture » et
   « un petit fichier se nettoie seul » vaut désormais pour le clic sur
-  « Logo maker ». Côté BAT, le survol d'un logo ne lance plus Logo maker en
+  « Logo Maker ». Côté BAT, le survol d'un logo ne lance plus Logo Maker en
   arrière-plan.
 - **L'export sort la décision finale du tracé** (24 novembre 2026) : un
   export demandé avant la fin du tracé partait tracé, demandé après il
@@ -890,18 +890,18 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   rendu : le même PDF à 0,3 s comme à 20 s.
 - **Le bouton « Passer en Ultra HD » est toujours là** (24 novembre 2026,
   « j'ai un logo vectorisé qui me convient, je veux pouvoir le passer en HD
-  rapidement ; un coup de Logo maker et il ne ressemble plus à rien ») :
+  rapidement ; un coup de Logo Maker et il ne ressemble plus à rien ») :
   sous « Retoucher le logo », dès qu'un logo est ouvert. Il ne change QUE
   l'image (l'Ultra forcée, `nettoyerImage(true, { garder })`) : la version,
   le fond et les creux de l'écran sont figés (`vueChoisie`, `fondChoisi`,
   `creuxChoisi`), rien ne se redécide sur l'image HD — un PDF vectoriel
   ressort vectoriel. En cours : « Ultra HD · 42 % » ; faite : « Ultra HD
-  faite », grisé. Le bouton « Logo maker », lui, redécide tout.
+  faite », grisé. Le bouton « Logo Maker », lui, redécide tout.
   Un logo FLOU en sort NET (27 novembre 2026, « passer un logo flou en
-  HD, net, sans mettre de Logo maker avant ») : le flou que le graphiste
-  mesure (`decision.net`) se retire avant l'Ultra, comme avec Logo maker ;
+  HD, net, sans mettre de Logo Maker avant ») : le flou que le graphiste
+  mesure (`decision.net`) se retire avant l'Ultra, comme avec Logo Maker ;
   un fichier net n'y passe pas. Les deux s'enchaînent dans les deux sens :
-  Logo maker après l'Ultra HD relit l'image HD sans relancer l'IA ; cliqué
+  Logo Maker après l'Ultra HD relit l'image HD sans relancer l'IA ; cliqué
   pendant l'Ultra HD, il relit l'image HD à son arrivée.
   SON TEMPS AVANT LE CLIC (27 novembre 2026, « qu'on sache si ça vaut le
   coup d'attendre ») : à l'ouverture, le fil de l'IA jauge l'Ultra sur la
@@ -911,13 +911,13 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   après l'ouverture. Annoncé 8/36/5/20 s, vrai 10/34/6/16 s (AVI, Bad
   Girl, Bacchus, Proof Studio). Sans carte graphique, pas de temps.
 - **À l'ouverture, rien ne se montre** (27 novembre 2026, « à l'ouverture
-  ça me met automatiquement un coup de Logo maker, je veux qu'il ne se
-  passe rien ») : la carte « Logo maker · % » courait pendant la lecture
-  du texte (pour le prompt ChatGPT) et passait pour Logo maker. À
+  ça me met automatiquement un coup de Logo Maker, je veux qu'il ne se
+  passe rien ») : la carte « Logo Maker · % » courait pendant la lecture
+  du texte (pour le prompt ChatGPT) et passait pour Logo Maker. À
   l'ouverture (`prevue`, `p.fichier`), seul le fichier lu fait une
   barre, sous le surtitre « Ouverture » ; le
   reste se lit sans rien montrer. L'Ultra HD seule se dit « Ultra HD »,
-  Logo maker « Logo maker ». Piloté par le BAT : inchangé.
+  Logo Maker « Logo Maker ». Piloté par le BAT : inchangé.
 - **Nouveau logo / Supprimer** (22 novembre 2026, « on doit pouvoir
   supprimer le logo en cours et facilement en ajouter un nouveau ») : dans
   la barre dès qu'un logo est ouvert. Nouveau ouvre le sélecteur (le
@@ -946,7 +946,7 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   (Ctrl V) marchent aussi. Plus de volet « Derniers logos » ni de dossier
   relié (Chrome refusait Téléchargements, dossier système), plus de
   « Rouvrir » dans les réglages Maker, plus d'ouverture par le bouton
-  Logo maker sans logo. Ne pas rajouter d'autre entrée.
+  Logo Maker sans logo. Ne pas rajouter d'autre entrée.
 - **Le texte se recouvre et se réécrit** (22 novembre 2026, « quand l'app
   n'arrive pas à repérer les polices, je dois pouvoir les recouvrir pour
   les effacer et réécrire à cet endroit ») : l'outil Texte (T, la barre du
@@ -963,7 +963,7 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   police par opentype.js, suréchantillonnées, au plus grand dans le cadre,
   centré) — les trois versions, les exports, l'historique suivent.
 - **La version se choisit dans le panneau** (27 novembre 2026, « il faut
-  remettre la possibilité d'Image dans Logo maker : c'est une image, on
+  remettre la possibilité d'Image dans Logo Maker : c'est une image, on
   doit pouvoir parfaitement la détourer, vecteur et image ») : le bloc
   VERSION (Détouré, Vecteur, Image) est sorti des anciens réglages cachés,
   sous « Retoucher le logo ». Un clic l'emporte (`vueChoisie`) ; « Logo
@@ -974,7 +974,7 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   graphiste la reconnaît (`estAquarelle`, lib/graphiste.js : des tons
   hors de ses teintes au milieu de ses surfaces, loin des bords, lisses,
   qui s'écartent doucement — 10 % du dessin au moins, `LAVIS`) et la lit
-  en `genre` 'image' : Logo maker la rend en Détouré vidé (l'Ultra HD, ses
+  en `genre` 'image' : Logo Maker la rend en Détouré vidé (l'Ultra HD, ses
   pixels, aucun tracé, pas de bords nets), Vecteur et Image à un clic.
   Mesuré sur ~/Downloads : seuls changent Instant Floral, sa version
   « Logo floral », le flocon translucide de Clear Ice, des captures de
@@ -1037,8 +1037,8 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   Pendant le glissé, le centre du texte s'aimante au centre de l'image et
   à celui du logo (son encre, `cadreLogo`), horizontal et vertical, une
   ligne magenta le montre (Ctrl/Cmd : sans aimant).
-- **Plus de bouton « Logo maker » : Ultra HD, version, fond transparent**
-  (28 novembre 2026, « Logo maker en haut ne sert plus à rien puisqu'on
+- **Plus de bouton « Logo Maker » : Ultra HD, version, fond transparent**
+  (28 novembre 2026, « Logo Maker en haut ne sert plus à rien puisqu'on
   peut choisir entre vectorisé et image ; une fois le logo ajouté on doit
   pouvoir le passer en Ultra, puis choisir vecteur ou image, puis passer
   très vite la couleur du fond, souvent blanc, en transparent — il peut
@@ -1055,7 +1055,7 @@ vectorisation d'une image raster » ; « EVJF vectorisé, c'est inexploitable,
   pas de bouton, les pastilles seules ; une photo : rien. ChatGPT et Fiverr
   descendent en bas (« Retoucher ailleurs »). La décision du graphiste ne
   s'applique plus que piloté par le BAT (« Améliorer ») ; ce qui précède
-  sur « le clic sur Logo maker » ne vaut plus que pour ce pilote.
+  sur « le clic sur Logo Maker » ne vaut plus que pour ce pilote.
 - **Le panneau défile toujours, un menu ouvert se voit en entier** (28
   novembre 2026, « pas accès au fond transparent, la side bar ne scrolle
   pas ; ça ne doit plus arriver ») : les déroulants Couleur et Fond
