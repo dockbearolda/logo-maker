@@ -1115,7 +1115,7 @@ La référence : https://claude.ai/artifact/3pKXa9Tkvxy4V4fUgwd3Cu
 
 - Charger olda.css, olda-composants.css, barre.js et messages.js depuis le Dashboard. Mettre `montagne` sur le body. Ne jamais redéclarer un jeton partagé.
 - Écran à 3 zones, colonnes égales (`--cote`). « Nouveau » en haut à gauche. L'action finale en bas à droite, au pied de la colonne de droite, et son résultat (`.m-resultat`) au-dessus. Le résultat reste à l'écran.
-- Un seul bouton plein par écran. L'inspecteur ne défile pas, jamais d'accordéon.
+- Un seul bouton plein par écran. L'inspecteur ne défile pas, jamais d'accordéon. Dans une fenêtre longue, des volets qui se déplient sont permis (une carte par partie, son résumé, une seule ouverte, jamais `<details>` : charte.html du Dashboard).
 - 5 tailles, 3 graisses, 7 arrondis, 3 ombres : toujours par variable. Une couleur propre à l'appli se déclare une fois en jeton, avec un nom en mots.
 - Toujours `oldaMessages` (6 s), jamais `alert`, `confirm` ou `prompt`. Des mots, pas des codes. Aucun texte coupé. Jamais de mode sombre.
 - `npm test` (contrôle `--montagne`) doit passer avant le déploiement. `npm run charte:maj` met le contrôle à jour.
