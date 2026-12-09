@@ -1119,3 +1119,6 @@ La référence : https://claude.ai/artifact/3pKXa9Tkvxy4V4fUgwd3Cu
 - 5 tailles, 3 graisses, 7 arrondis, 3 ombres : toujours par variable. Une couleur propre à l'appli se déclare une fois en jeton, avec un nom en mots.
 - Toujours `oldaMessages` (6 s), jamais `alert`, `confirm` ou `prompt`. Des mots, pas des codes. Aucun texte coupé. Jamais de mode sombre.
 - `npm test` (contrôle `--montagne`) doit passer avant le déploiement. `npm run charte:maj` met le contrôle à jour.
+
+## Enregistrer sur le poste (depuis le 9 décembre 2026)
+Le bouton « Enregistrer » (PDF, SVG, PNG, EPS, kit) passe par la fenêtre commune `oldaEnregistrer` du Dashboard (`telecharger` dans `lib/studio-detourage.js`) : on choisit le dossier, le dernier revient, Annuler = rien ne part. Jamais de `a.download` direct. Ouvert depuis le BAT, le PDF repart au BAT comme avant.
