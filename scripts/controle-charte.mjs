@@ -18,8 +18,12 @@
 //   400/600/700 · ancien jeton · ancien nom d'appli · alert/confirm/prompt.
 // LES RÈGLES MONTAGNE (une appli passée à Montagne, --montagne) :
 //   couleur en dur · ombre en dur · jeton partagé redéclaré · texte coupé « … » ·
-//   mode sombre · accordéon <details> · bouton « Nouveau … » qui n'est pas .olda-nouveau ·
-//   .olda-nouveau hors de .olda-cote__tete · .olda-ajouter au pied d'une colonne (il va en haut à gauche).
+//   mode sombre · accordéon <details> (09/12/2026 : des volets dépliables sont permis DANS UNE FENÊTRE, faits de
+//   boutons aria-expanded, jamais de <details> ; l'inspecteur, lui, ne se plie pas) ·
+//   bouton « Nouveau … » qui n'est pas .olda-nouveau ·
+//   .olda-nouveau hors de .olda-cote__tete · .olda-ajouter au pied d'une colonne (il va en haut à gauche) ·
+//   référence cherchée par l'API (/api/toptex/product, /api/catalogue/reference) sans oldaArticle (article.js : recherche, couleur en menu
+//   déroulant juste en dessous, repli hors API — le même flux dans toutes les applis).
 //
 // Exception voulue (document imprimé, dessin sur canvas, PDF, e-mail…) : écrire
 // « charte-ok » en commentaire sur la même ligne, avec la raison. Un fichier
@@ -125,10 +129,11 @@ const REGLES = [
   {
     // UN NOM PAR APPLI (07/12/2026, Charlie) : BAT Studio · Stock textile · Devis textile · Collections ·
     // Logo Maker · Cotes DTF · Pressage · Fast White · Chiffrage · Tarif Laser · Trotec Maker ·
-    // Gabarit Trotec · Consommables · Planning · Dashboard. Les anciens noms ne reviennent plus.
+    // Gabarit OLDA (« Gabarit pour Trotec » et « Gabarit pour Roland MO240 ») · Consommables · Planning · Dashboard.
+    // Les anciens noms ne reviennent plus (« Gabarit Trotec » non plus, depuis le 07/12/2026).
     nom: 'ancien nom d\'appli',
-    conseil: 'Trotec Maker, Fast White, Collections, Devis textile, Stock textile, Logo Maker, Tarif Laser (« Nom · OLDA » dans l\'onglet)',
-    test: (ligne) => /Gabarits [Ll]aser|Planche DTF|Catalogue OLDA|Logo maker|Tarif laser|Devis rapide|OLDA · Devis textile|<title>Stock · OLDA/.test(ligne),
+    conseil: 'Trotec Maker, Gabarit OLDA, Fast White, Collections, Devis textile, Stock textile, Logo Maker, Tarif Laser (« Nom · OLDA » dans l\'onglet)',
+    test: (ligne) => /Gabarits [Ll]aser|Gabarit Trotec|Planche OLDA|Planche DTF|Catalogue OLDA|Logo maker|Tarif laser|Devis rapide|OLDA · Devis textile|<title>Stock · OLDA/.test(ligne),
   },
   {
     nom: 'fenêtre native',
@@ -184,7 +189,7 @@ const REGLES = [
   {
     montagne: true,
     nom: 'accordéon',
-    conseil: 'jamais d\'accordéon : des étapes, ou le rare dans le menu « ⋯ »',
+    conseil: 'jamais d\'accordéon dans l\'inspecteur : des étapes, ou le rare dans le menu « ⋯ » ; dans une fenêtre, des volets (boutons aria-expanded, voir charte.html), jamais <details>',
     test: (ligne) => /<details\b/.test(ligne),
   },
   {
@@ -201,10 +206,18 @@ const REGLES = [
 ].filter((r) => MONTAGNE || !r.montagne);
 
 let fautes = 0;
+// L'AJOUT D'UNE RÉFÉRENCE PAR L'API (07/12/2026, Charlie : « cette charte doit s'appliquer à toutes les apps qui
+// ajoutent une référence via l'API ») : une appli qui interroge l'API passe par oldaArticle (article.js du Dashboard).
+const appelsApi = [];
+let utiliseArticle = false;
 for (const racine of racines) {
   for (const f of fichiers(racine)) {
     const lignes = readFileSync(f, 'utf8').split('\n');
     if (lignes.slice(0, 30).some((l) => l.includes('charte-ok: fichier'))) continue;
+    if (/\.(html|js|mjs|jsx|tsx|ts)$/.test(f)) {
+      if (lignes.some((l) => l.includes('oldaArticle.'))) utiliseArticle = true;
+      lignes.forEach((l, i) => { if (/\/api\/(toptex\/product|catalogue\/reference)/.test(l) && !l.includes('charte-ok')) appelsApi.push(`${relative(process.cwd(), f)}:${i + 1}`); });
+    }
     let sel = '';   // la dernière ligne qui ouvre une règle CSS : son sélecteur
     lignes.forEach((ligne, i) => {
       if (ligne.includes('{')) sel = ligne;
@@ -236,6 +249,11 @@ for (const racine of racines) {
       }
     }
   }
+}
+
+if (MONTAGNE && appelsApi.length && !utiliseArticle) {
+  fautes += appelsApi.length;
+  for (const ou of appelsApi) console.log(`${ou}  référence cherchée par l'API sans oldaArticle → charger https://olda-dashboard.dockbear.workers.dev/article.js et passer par oldaArticle.champ (recherche, couleur en menu déroulant juste en dessous, repli hors API)`);
 }
 
 const nom = MONTAGNE ? 'Charte Montagne' : 'Charte OLDA';
