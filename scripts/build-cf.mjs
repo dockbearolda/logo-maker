@@ -8,7 +8,7 @@ import url from 'node:url';
 const RACINE = path.dirname(path.dirname(url.fileURLToPath(import.meta.url)));
 const OUT = path.join(RACINE, 'dist-cf');
 const LIMITE = 25 * 1024 * 1024;
-const EXCLUS = new Set(['node_modules', 'dist-cf', 'worker', 'scripts', 'wrangler.jsonc', 'package.json', 'package-lock.json', 'serveur.mjs', 'serveur.test.mjs', 'CLAUDE.md']);
+const EXCLUS = new Set(['node_modules', 'dist-cf', 'worker', 'scripts', 'wrangler.jsonc', 'package.json', 'package-lock.json', 'serveur.mjs', 'serveur.test.mjs', 'CLAUDE.md', 'docs']);  // docs/ : les règles et les plans, jamais publiés
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const gros = [];
