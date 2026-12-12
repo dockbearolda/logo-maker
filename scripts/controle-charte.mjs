@@ -24,6 +24,14 @@
 //   .olda-nouveau hors de .olda-cote__tete · .olda-ajouter au pied d'une colonne (il va en haut à gauche) ·
 //   référence cherchée par l'API (/api/toptex/product, /api/catalogue/reference) sans oldaArticle (article.js : recherche, couleur en menu
 //   déroulant juste en dessous, repli hors API — le même flux dans toutes les applis).
+// MONTAGNE V2 (12/12/2026) — elle s'adapte aux applis, elle ne les casse pas (Charlie : « ne prends aucun risque
+// de détruire une appli pour imposer une caractéristique de Montagne V2 inutile ») :
+//   coque manquante : chaque page porte <body class="… montagne"> (la typographie Montagne). La grille
+//   .olda-coque reste conseillée pour une appli neuve (modele-montagne), jamais imposée : une appli à canevas,
+//   à tableau ou à page qui défile garde sa mise en page · classe retirée en V2 (.m-ecran, .m-col, .m-centre,
+//   .m-toast) · ancienne teinte V1 en dur dans une FEUILLE DE STYLE (#5b6b78, #7d8b96, #d93025 : --muted, --faint
+//   et --danger ont changé) ; le JS qui dessine un PDF ou un canevas garde ses teintes · jeton partagé
+//   redéclaré : la liste gagne seulement les jetons nés en V2 (--halo-…, --squelette…).
 //
 // Exception voulue (document imprimé, dessin sur canvas, PDF, e-mail…) : écrire
 // « charte-ok » en commentaire sur la même ligne, avec la raison. Un fichier
@@ -74,6 +82,9 @@ const JETONS_PARTAGES = new RegExp('^\\s*--(?:' + [
   'pilule', 'radius', 'radius-feuille', 'radius-recherche', 'radius-menu', 'radius-ligne', 'radius-champ', 'radius-mini',
   'fs-mini', 'fs-note', 'fs-texte', 'fs-titre', 'fs-grand', 'graisse-texte', 'graisse-note', 'graisse-forte',
   'marge-bulle', 'font', 'cible',
+  // Montagne V2 (12/12/2026) : seulement les jetons nés en V2. Les autres (durées, écarts, colonnes…), une appli
+  // autonome peut les reposer chez elle (une page client sans olda.css) : on ne l'en empêche pas.
+  'halo-1', 'halo-2', 'halo-3', 'halo-4', 'squelette', 'squelette-reflet',
 ].join('|') + ')\\s*:');
 
 const REGLES = [
@@ -203,6 +214,21 @@ const REGLES = [
       return /<button\b[^>]*>\s*(?:<[^>]+>\s*)*(?:\+\s*)?(?:Nouveau|Nouvelle|Nouvel)\b/i.test(ligne);
     },
   },
+  {
+    // MONTAGNE V2 (12/12/2026) : ces classes et ce jeton ont quitté olda-composants.css / olda.css.
+    montagne: true,
+    nom: 'classe retirée en V2',
+    conseil: '.olda-coque / .olda-trois / .olda-cote à la place de .m-ecran / .m-col / .m-centre ; plus de toast (08/12)',
+    test: (ligne) => /(?<![\w-])m-(?:ecran|col(?:--[gd]|__[a-z]+)?|centre|toast(?:--[a-z]+)?)(?![\w-])/.test(ligne),
+  },
+  {
+    // MONTAGNE V2 (12/12/2026) : --muted, --faint et --danger ont changé (contraste) ; une copie en dur
+    // de l'ancienne valeur ne suit plus la charte. Le secours d'un jeton, var(--muted, #…), reste permis.
+    montagne: true,
+    nom: 'ancienne teinte V1',
+    conseil: 'var(--muted) au lieu de #5b6b78, var(--faint) au lieu de #7d8b96, var(--danger) au lieu de #d93025',
+    test: (ligne, sel, f) => style(f) && !barre(sel) && !declareJeton(ligne) && /#(?:5b6b78|7d8b96|d93025)\b/i.test(sansSecours(ligne)),
+  },
 ].filter((r) => MONTAGNE || !r.montagne);
 
 let fautes = 0;
@@ -217,6 +243,19 @@ for (const racine of racines) {
     if (/\.(html|js|mjs|jsx|tsx|ts)$/.test(f)) {
       if (lignes.some((l) => l.includes('oldaArticle.'))) utiliseArticle = true;
       lignes.forEach((l, i) => { if (/\/api\/(toptex\/product|catalogue\/reference)/.test(l) && !l.includes('charte-ok')) appelsApi.push(`${relative(process.cwd(), f)}:${i + 1}`); });
+    }
+    // LA COQUE (Montagne V2, 12/12/2026) : chaque page porte « montagne ». « olda-coque » (la grille à 3 zones)
+    // n'est jamais exigée : une appli qui a sa propre mise en page la garde.
+    if (MONTAGNE && f.endsWith('.html')) {
+      const i = lignes.findIndex((l) => /<body\b/.test(l));
+      if (i >= 0 && !lignes[i].includes('charte-ok')) {
+        const classes = (lignes[i].match(/<body\b[^>]*\bclass="([^"]*)"/) || [, ''])[1].split(/\s+/);
+        const manque = ['montagne'].filter((c) => !classes.includes(c));
+        if (manque.length) {
+          fautes++;
+          console.log(`${relative(process.cwd(), f)}:${i + 1}  coque manquante → <body class="… montagne"> (la typographie Montagne)\n    ${lignes[i].trim().slice(0, 140)}`);
+        }
+      }
     }
     let sel = '';   // la dernière ligne qui ouvre une règle CSS : son sélecteur
     lignes.forEach((ligne, i) => {

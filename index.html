@@ -42,7 +42,6 @@
 <link rel="modulepreload" href="lib/polices-poste.js">
 <link rel="modulepreload" href="lib/polices.js">
 <link rel="modulepreload" href="lib/pont-bat.js">
-<link rel="modulepreload" href="lib/prompt-chatgpt.js">
 <link rel="modulepreload" href="lib/reserve-polices.js">
 <link rel="modulepreload" href="lib/studio-detourage.js">
 <link rel="modulepreload" href="lib/sujet.js">
@@ -102,63 +101,66 @@
        composants propres à la maquette (barre latérale, cartes chiffrées,
        tableaux, pastilles, colonnes, fenêtres) sont en bas, sous « o- ». */
 
+    /* MONTAGNE V2 (12/12/2026) : les teintes qui doublaient celles d'olda.css les PRENNENT (même nom chez
+       nous, la valeur du Dashboard ; l'ancienne valeur en secours si olda.css manque). Le gris secondaire
+       suit ainsi le contraste V2, et succès, attention, retard ont les teintes de toutes les applis. */
     /* --------------------------------------------------------- SURFACES */
-    --fond: #f4f6f8;
-    --carte: #fff;
+    --fond: var(--page, #f4f6f8);
+    --carte: var(--surface, #fff);
     --zone: #f1f4f6;
     --survol: #eef1f4;
     --survol-fort: #e3e9ee;
-    --filet-ligne: #e4e9ed;
+    --filet-ligne: var(--line-soft, #e4e9ed);
 
     /* ------------------------------------------------------------ TEXTE */
-    --encre-1: #202930;
-    --encre-2: #5b6b78;
+    --encre-1: var(--ink, #202930);
+    --encre-2: var(--muted, #5b6b78);
     /* LE GRIS CLAIR NE SE LIT PAS (23 septembre 2026) : 2,6:1 sur blanc,
        loin des 4,5:1 d'un texte qu'on doit lire. Tout ce qui se lit — un
        titre de colonne, un tableau vide, une aide, un placeholder, une valeur
        de Réglages — est en --encre-2. --encre-3 ne sert plus qu'à ce qui est
        éteint ou décoratif : un bouton inactif, un chevron, un filet. */
     --encre-3: #a3b1bc;
-    --encre-indice: #5b6b78;
+    --encre-indice: var(--muted, #5b6b78);
 
     /* ----------------------------------------------------------- TRAITS */
-    --filet-carte: #e4e9ed;
-    --filet-fort: #d6dde3;
+    --filet-carte: var(--line-soft, #e4e9ed);
+    --filet-fort: var(--line, #d6dde3);
 
     /* ------------------------------------------------------------ ACCENT
        L'ardoise du Dashboard (#4a6274, 22/11/2026 ; bleu ciel avant) : boutons pleins, onglets et
        filtres choisis ; un bleu plus soutenu sous la souris. */
     --accent: var(--duck);
-    --accent-survol: #42596a;
-    --sur-accent: #fff;
+    --accent-survol: var(--duck-hover, #42596a);
+    --sur-accent: var(--sur-plein, #fff);
 
     /* ============================================ LA HIÉRARCHIE DES ACTIONS
        Les niveaux restent, sous l'allure de la maquette : bouton plein bleu
        ciel, bouton à filet, texte nu, rouge pour ce qui ne se répare pas. La
        maquette ne met aucune ombre à ses boutons. */
-    --action: #4a6274;
-    --action-survol: #42596a;
-    --sur-action: #fff;
+    --action: var(--duck, #4a6274);
+    --action-survol: var(--duck-hover, #42596a);
+    --sur-action: var(--sur-plein, #fff);
     --ombre-action: 0 0 #0000;
     --ombre-action-majeure: 0 0 #0000;
-    --filet-bouton: #d6dde3;
+    --filet-bouton: var(--line, #d6dde3);
     --ombre-contour: 0 0 #0000;
-    --succes: #1e8e3e;
-    --succes-encre: #137333;
+    --succes: var(--ok, #1e8e3e);
+    --succes-encre: var(--ok, #137333);
     /* L'AMBRE DE LA MAISON — celle des pastilles « chez le client » et des
        points qui manquent à un devis. Elle attire l'œil sans crier : ce
        n'est pas une erreur, c'est quelque chose à finir. */
-    --attention-encre: #a85b00;
+    --attention-encre: var(--warn, #a85b00);
     /* L'ambre a besoin d'un FOND et d'un FILET dès qu'une question se pose
        dans une carte et non plus dans une phrase (22 septembre 2026, la
        prise de commande façon caisse) : « Dos · à choisir » est une carte
        ouverte, pas un point au bout d'une ligne. */
-    --attention-fond: #fff7ed;
-    --attention-filet: #fdba74;
+    --attention-fond: var(--warn-bg, #fff7ed);
+    --attention-filet: var(--warn-line, #fdba74);
     --danger-filet: rgba(217,48,37,.35);
     --danger-voile: rgba(217,48,37,.08);
     --eteint: #f1f5f9;
-    --eteint-encre: #64748b;
+    --eteint-encre: var(--faint, #64748b);
 
     /* ============================================ LE TICKET DE LA CAISSE
        LA COLONNE DU PANIER DE LA PRISE DE COMMANDE (22 septembre 2026) : ce
@@ -170,16 +172,16 @@
     --ticket-fond: var(--carte);
     --ticket-filet: #e2e8f0;
     --ticket-filet-fort: #cbd5e1;
-    --ticket-encre: #202930;
+    --ticket-encre: var(--ink, #202930);
     --ticket-pale: #334155;
     --ticket-sourdine: #64748b;
     --ticket-discret: #94a3b8;
-    --ticket-attention: #b45309;
+    --ticket-attention: var(--warn, #b45309);
     --ticket-succes: #0b7a50;
     /* Le bouton qui encaisse : bleu ciel plein, le même que l'action du
        reste de l'app. */
-    --ticket-action: #4a6274;
-    --ticket-sur-action: #fff;
+    --ticket-action: var(--duck, #4a6274);
+    --ticket-sur-action: var(--sur-plein, #fff);
 
     /* ================================== LA FENÊTRE D'UNE COMMANDE
        ELLE S'OUVRE SUR CE QUI ATTEND (maquette du 16 septembre 2026) : un
@@ -189,9 +191,9 @@
        surface, fait un bloc. C'est le seul endroit de l'app qui la porte.
        Une machine nommée (DTF, Trotec, Roland UV) porte l'étiquette chaude ;
        « Autres » reste gris — ce n'est pas une machine, c'est le reste. */
-    --panneau: #4a6274;
-    --panneau-survol: #42596a;
-    --sur-panneau: #fff;
+    --panneau: var(--duck, #4a6274);
+    --panneau-survol: var(--duck-hover, #42596a);
+    --sur-panneau: var(--sur-plein, #fff);
     --panneau-sourdine: rgba(255,255,255,.68);
     --panneau-voile: rgba(255,255,255,.16);
     --panneau-voile-fort: rgba(255,255,255,.28);
@@ -207,11 +209,11 @@
        rouge pour ce qui ne se fera pas. L'orange et le violet ne servent
        qu'aux pastilles de projet (expiré, en production, contrôle) — voir
        `.o-b-*` plus bas. Point, mot et fond clair, comme la maquette. */
-    --etat-pret-encre: #0b7a50;
-    --etat-pret-point: #0b7a50;
-    --etat-retard-encre: #b91c1c;
-    --etat-retard-point: #b91c1c;
-    --etat-retard-fond: #fdeaea;
+    --etat-pret-encre: var(--ok, #0b7a50);
+    --etat-pret-point: var(--ok, #0b7a50);
+    --etat-retard-encre: var(--danger, #b91c1c);
+    --etat-retard-point: var(--danger, #b91c1c);
+    --etat-retard-fond: var(--danger-bg, #fdeaea);
 
     /* ------------------------------------------------------- ÉLÉVATIONS
        La maquette pose ses cartes à plat, sur un filet : pas d'ombre. Seul ce
@@ -397,15 +399,6 @@
 
   /* CE QUI S'EST PASSÉ */
   .o-studio-toast { position:absolute; z-index:5; left:50%; bottom:112px; transform:translate(-50%, 8px); padding:8px 14px; border-radius:var(--pilule); background:var(--encre-1); color:var(--sur-encre); box-shadow:var(--ombre-flottant); font-size:var(--fs-mini); font-weight:var(--g-forte); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  /* LA VIGNETTE DU LOGO REFAIT, à glisser dans la fenêtre ChatGPT. */
-  .o-chatgpt-vignette { position:fixed; z-index:50; right:16px; bottom:16px; display:flex; align-items:center; gap:12px; padding:10px; border-radius:var(--radius); background:var(--surface); color:var(--encre-1); box-shadow:var(--ombre-flottant); border:1px solid var(--filet-fort); }
-  .o-chatgpt-vignette img { width:72px; height:72px; object-fit:contain; border-radius:var(--radius-champ); cursor:grab; background:repeating-conic-gradient(var(--line-soft) 0 25%, var(--surface) 0 50%) 0 0/12px 12px; }
-  .o-chatgpt-vignette img:active { cursor:grabbing; }
-  .o-chatgpt-vignette p { margin:0; display:flex; flex-direction:column; gap:2px; font-size:var(--fs-mini); }
-  .o-chatgpt-vignette p span { color:var(--encre-2); }
-  .o-chatgpt-vignette button { min-height:36px; padding:0 12px; border-radius:var(--pilule); border:1px solid var(--filet-fort); background:transparent; color:inherit; font:inherit; font-weight:var(--g-forte); cursor:pointer; }
-  .o-chatgpt-vignette .o-chatgpt-fermer { min-width:36px; padding:0; border:0; font-size:var(--fs-titre); opacity:.6; }
-  .o-chatgpt-vignette button:hover { opacity:1; background:var(--survol-fort); }
   .o-studio-toast[data-ton="alerte"] { background:var(--etat-retard-encre); }
   .o-studio-montre { opacity:1; transform:translate(-50%, 0); }
 
@@ -839,7 +832,7 @@
   .o-studio-pied-boutons { display:flex; gap:6px; }
   /* LA TAILLE DTF : le préréglage d'OLDA, la largeur et la hauteur
      imprimées (grises : la taille du fichier), la résolution trop juste. */
-  .o-studio-telecharger { flex:1; min-width:0; min-height:44px; border-radius:var(--radius-champ); white-space:nowrap; }
+  .o-studio-telecharger { flex:1; min-width:0; min-height:44px; border-radius:var(--pilule); white-space:nowrap; }   /* Montagne V2 : l'action finale en pilule, comme dans toutes les applis */
   /* Le mot ne passe jamais à la ligne : faute de place, il se coupe. */
   .o-studio-telecharger [data-r="enregistrer-mot"] { min-width:0; overflow:hidden; overflow-wrap: anywhere; }
   .o-studio-telecharger .o-studio-ic-dl { display:flex; }
@@ -911,7 +904,6 @@
   .o-studio-logo-fermer:hover { background:rgba(var(--teinte),.08); color:var(--encre-1); }
   .o-studio-logo-fermer .o-studio-ic { width:16px; height:16px; }
   .o-studio-gauche .o-studio-bloc { border-top:1px solid var(--filet-carte); }
-  .o-studio-gauche .o-studio-outils { grid-template-columns:1fr; }
   /* LE PIED : ouvrir un autre logo (le trait pointillé du BAT : il fait
      paraître quelque chose), fermer celui-ci. */
   .o-studio-gauche-pied { flex:none; display:flex; flex-direction:column; gap:8px; padding:12px 16px 14px; border-top:1px solid var(--filet-carte); }
@@ -1011,17 +1003,6 @@
   .o-studio-prep[data-echec] .o-studio-charge-barre i { background:var(--danger); }
   .o-studio-charge-erreur { margin:14px 0 0; font-size:var(--fs-mini); line-height:var(--l-texte); color:var(--danger); }
 
-  /* RETOUCHER LE LOGO : Logo Maker sur toute la largeur, ChatGPT, Fiverr —
-     les tuiles du BAT. */
-  .o-studio-outils { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-  .o-studio-outil-tuile { display:flex; align-items:center; gap:8px; height:44px; padding:0 12px; box-sizing:border-box; text-align:left; text-decoration:none; border:1px solid rgba(var(--teinte),.1); border-radius:var(--radius-champ); background:rgba(var(--teinte),.04); color:var(--encre-1); font:inherit; cursor:pointer; transition:background .12s, border-color .12s, transform .12s; }
-  .o-studio-outil-tuile:hover { background:rgba(var(--teinte),.09); border-color:rgba(var(--teinte),.22); }
-  .o-studio-outil-tuile:active { transform:scale(.98); }
-  .o-studio-outil-tuile:focus-visible { outline:none; box-shadow:var(--anneau); }
-  .o-studio-outil-tuile[inert] { opacity:.4; }
-  .o-studio-outil-tuile > svg, .o-studio-outil-f { flex:none; width:18px; height:18px; color:var(--encre-1); }
-  .o-studio-outil-f { display:grid; place-items:center; border-radius:var(--radius-mini); background:var(--logo-vert-3); color:var(--sur-plein); font-style:normal; font-weight:700; font-size:var(--fs-mini); letter-spacing:-.02em; }
-  .o-studio-outil-tuile b { font-size:var(--fs-note); font-weight:var(--g-forte); line-height:1.25; }
   .o-studio-reglages[hidden] { display:none !important; }
   /* Les puces du fond : chacune à sa largeur, comme le BAT. */
   .o-studio-puces > button, .o-studio-puces > label { flex:0 0 auto; }
