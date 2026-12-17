@@ -86,7 +86,8 @@ touché.
 | `lib/elements.js` | les éléments du dessin : ses formes, ses lignes de texte — le jour d'une lettre se vide sans exception, le blanc peint d'une illustration (le plumage, un reflet) reste |
 | `lib/nettete.js` | « Améliorer la netteté » : le flou d'un fichier mesuré sur ses bords, puis retiré (Richardson–Lucy, sans rien inventer) avant l'IA — d'office quand le fichier est flou |
 | `lib/nettoyage.js` | « Améliorer l'image » (×4 : le modèle OLDA — le Compact de Real-ESRGAN réentraîné sur des logos — pour un logo à plat ou une illustration, « general » pour la matière — broderie, cuir, eau, photo, « anime » sur le processeur), son Ultra (le modèle passé quatre fois pour un logo, huit pour une matière, retourné et pivoté, les dessins moyennés) et ses garde-fous |
-| `lib/vecteur-lisse.js`, `lib/geometrie.js`, `lib/vectoriser.js` | le tracé : couches, ronds au compas, droites à la règle |
+| `lib/vecteur-lisse.js`, `lib/geometrie.js`, `lib/vectoriser.js` | le tracé : couches, ronds au compas (cercle, ellipse droite ou penchée), droites à la règle |
+| `lib/symetrie.js` | la symétrie miroir : un écusson, des ailes, une lettre symétrique qui ne l'est plus qu'à un liseré près (JPEG, capture) le redevient exactement, toutes ses couleurs ensemble, avant le tracé ; un texte dans une forme symétrique, un vrai détail d'un côté la bloquent |
 | `lib/image-nette.js` | la version Image, découpée sur les couches du vecteur |
 | `lib/controle.js` | la mesure du banc (`outils/banc-controle.mjs`) : le tracé contre l'image détourée (fidélité, îles perdues ou ajoutées), l'épaisseur de l'encre, la couleur du nuancier la plus proche |
 | `lib/polices-poste.js`, `lib/reserve-polices.js`, `lib/coffre.js`, `lib/equivalents.js` | les polices du poste (prêtées par Chrome) et celles déposées, mesurées comme celles de Google et gardées sur le poste ; la recherche d'une police par son nom, et la jumelle commerciale d'une police libre (« ≈ Futura ») |
