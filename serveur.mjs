@@ -144,6 +144,9 @@ export function serveur(racine = RACINE) {
     }
     rep.writeHead(200, Object.assign(entetes, { 'Content-Length': s.size }))
     if (req.method === 'HEAD') return rep.end()
+    /* Parti pendant l'empreinte (un onglet fermé, une page rechargée) :
+       `pipeline` vers une réponse close jetait, et le serveur tombait. */
+    if (rep.destroyed) return
     /* `pipeline` ferme le fichier quand le visiteur coupe (un modèle de
        55 Mo à moitié reçu, la page rechargée) ; `pipe` le laissait ouvert. */
     pipeline(createReadStream(f), rep, () => {})
